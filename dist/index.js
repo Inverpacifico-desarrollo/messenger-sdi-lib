@@ -1,14 +1,14 @@
 "use client";
-var sa = Object.defineProperty;
-var ia = (t, r, n) => r in t ? sa(t, r, { enumerable: !0, configurable: !0, writable: !0, value: n }) : t[r] = n;
-var je = (t, r, n) => ia(t, typeof r != "symbol" ? r + "" : r, n);
+var aa = Object.defineProperty;
+var sa = (t, r, n) => r in t ? aa(t, r, { enumerable: !0, configurable: !0, writable: !0, value: n }) : t[r] = n;
+var je = (t, r, n) => sa(t, typeof r != "symbol" ? r + "" : r, n);
 import { jsx as e, jsxs as i, Fragment as Fe } from "react/jsx-runtime";
-import la, { forwardRef as ur, useState as k, useMemo as Ge, createContext as Pt, useEffect as re, useRef as W, useContext as Rt, useCallback as Y, useSyncExternalStore as gn, useLayoutEffect as oa } from "react";
-import ca from "axios";
-import { Bot as Dr, Users as mr, X as et, Loader2 as Je, Ticket as Pr, MapPin as da, Clock as zt, MicOff as Rr, Mic as jr, BookOpen as vn, CheckCircle2 as yt, Sparkles as Lr, ChevronsDown as Er, ImagePlus as ua, Camera as wn, Monitor as ma, WifiOff as yn, Send as Nn, Minimize2 as ha, PhoneOff as Br, ShieldCheck as hr, Star as Ir, AlertCircle as Vt, ThumbsUp as fa, ThumbsDown as pa, SendHorizontal as Gt, ArrowDown as ba, ArrowUp as xa, Maximize2 as ga, FlipHorizontal2 as va, SwitchCamera as wa, RotateCcw as kn, Upload as rn, RefreshCw as Fr, Lock as _t, ArrowLeft as $r, Phone as ya, Info as Na, ExternalLink as Cn, Check as Ur, Copy as ka, FileText as Ca, Download as Sa, CheckCheck as za, Paperclip as nn, Bold as _a, Italic as Aa, Underline as Ea, Strikethrough as Ia, List as Ta, ListOrdered as Ma, Code as Da, Link2 as Pa, EyeOff as Ra, Eye as ja, Type as La, ArrowRight as Ba, Headset as Fa, UploadCloud as $a, MessagesSquare as Hr, MessageSquarePlus as Ut, User as rr, Search as Sn, AlertTriangle as Wr, MessageCircleMore as Ua, LifeBuoy as Tr, ChevronRight as an, Tag as Ha, MessageSquare as Wa, Inbox as qa, CalendarDays as Oa } from "lucide-react";
+import ia, { forwardRef as ur, useState as k, useMemo as Ge, createContext as Pt, useEffect as re, useRef as W, useContext as Rt, useCallback as Y, useSyncExternalStore as gn, useLayoutEffect as la } from "react";
+import oa from "axios";
+import { Bot as Dr, Users as mr, X as et, Loader2 as Je, Ticket as Pr, MapPin as ca, Clock as zt, MicOff as Rr, Mic as jr, BookOpen as vn, CheckCircle2 as yt, Sparkles as Lr, ChevronsDown as Er, ImagePlus as da, Camera as wn, Monitor as ua, Send as yn, Minimize2 as ma, PhoneOff as Br, ShieldCheck as hr, Star as Ir, AlertCircle as Vt, ThumbsUp as ha, ThumbsDown as fa, SendHorizontal as Gt, ArrowDown as pa, ArrowUp as ba, Maximize2 as xa, FlipHorizontal2 as ga, SwitchCamera as va, RotateCcw as Nn, Upload as rn, RefreshCw as Fr, Lock as _t, ArrowLeft as $r, Phone as wa, Info as ya, ExternalLink as kn, Check as Ur, Copy as Na, FileText as ka, Download as Ca, CheckCheck as Sa, Paperclip as nn, Bold as za, Italic as _a, Underline as Aa, Strikethrough as Ea, List as Ia, ListOrdered as Ma, Code as Ta, Link2 as Da, EyeOff as Pa, Eye as Ra, Type as ja, ArrowRight as La, Headset as Ba, UploadCloud as Fa, MessagesSquare as Hr, MessageSquarePlus as Ut, User as rr, Search as Cn, AlertTriangle as Wr, MessageCircleMore as $a, WifiOff as Ua, LifeBuoy as Mr, ChevronRight as an, Tag as Ha, MessageSquare as Wa, Inbox as qa, CalendarDays as Oa } from "lucide-react";
 import { twMerge as Va } from "tailwind-merge";
 import { createPortal as qr } from "react-dom";
-import { toast as Te } from "sonner";
+import { toast as Me } from "sonner";
 import { parseISO as Or, isValid as Ga, isToday as Ka, isYesterday as Ja, isThisWeek as Xa, format as nr } from "date-fns";
 import Ya from "pusher-js";
 typeof globalThis < "u" && typeof globalThis.self > "u" && (globalThis.self = globalThis);
@@ -54,7 +54,7 @@ const Qa = (t) => {
       ...s
     }
   };
-  return ca.request(o);
+  return oa.request(o);
 }, rs = (t) => Ke({
   url: `${tt("messenger", "v1")}/users`,
   method: "GET",
@@ -75,7 +75,7 @@ const Qa = (t) => {
   url: `${tt("auth", "v1")}/me`,
   method: "GET"
 });
-function M(...t) {
+function D(...t) {
   const r = [], n = (a) => {
     if (a) {
       if (typeof a == "string" || typeof a == "number")
@@ -112,7 +112,7 @@ const ge = ur(
         ref: d,
         type: a,
         disabled: s,
-        className: M(u, m[r], c[n], t),
+        className: D(u, m[r], c[n], t),
         ...o,
         children: l
       }
@@ -127,7 +127,7 @@ const Vr = ur(
       ref: s,
       type: r,
       disabled: n,
-      className: M(
+      className: D(
         "flex h-9 w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-3 py-1.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus-visible:outline-none focus-visible:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-50 transition-colors",
         t
       ),
@@ -142,7 +142,7 @@ const Kt = ur(
     {
       ref: a,
       disabled: r,
-      className: M(
+      className: D(
         "flex min-h-15 w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-3 py-2 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus-visible:outline-none focus-visible:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-50 transition-colors resize-none",
         t
       ),
@@ -152,7 +152,7 @@ const Kt = ur(
 );
 Kt.displayName = "ChatTextarea";
 function vt({ className: t, variant: r = "default", children: n, ...a }) {
-  return /* @__PURE__ */ e("span", { className: M("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors", {
+  return /* @__PURE__ */ e("span", { className: D("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors", {
     default: "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900",
     secondary: "bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200",
     outline: "border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300",
@@ -230,11 +230,11 @@ function nt({
     lg: { box: "size-12", text: "text-base", icon: "size-6", statusDot: "size-3" },
     xl: { box: "size-16", text: "text-xl", icon: "size-8", statusDot: "size-3.5" }
   }, { box: h, text: f, icon: p, statusDot: x } = c[n], w = is(r), g = Ge(() => ls(r), [r]), v = !!t && !u;
-  return /* @__PURE__ */ i("div", { className: M("relative inline-block shrink-0", h, o), ...d, children: [
+  return /* @__PURE__ */ i("div", { className: D("relative inline-block shrink-0", h, o), ...d, children: [
     /* @__PURE__ */ e(
       "div",
       {
-        className: M(
+        className: D(
           "flex size-full items-center justify-center overflow-hidden rounded-full font-semibold shadow-xs select-none",
           s && !v ? "bg-gradient-to-tr from-violet-600 via-indigo-600 to-purple-600 text-white shadow-violet-500/25 ring-1 ring-violet-400/30" : !v && (a ? "bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300" : "font-semibold text-xs")
         ),
@@ -252,13 +252,13 @@ function nt({
             className: "size-full object-cover",
             loading: "lazy"
           }
-        ) : s ? /* @__PURE__ */ e(Dr, { className: p }) : a ? /* @__PURE__ */ e(mr, { className: p }) : /* @__PURE__ */ e("span", { className: M("font-bold tracking-tight", f), children: w })
+        ) : s ? /* @__PURE__ */ e(Dr, { className: p }) : a ? /* @__PURE__ */ e(mr, { className: p }) : /* @__PURE__ */ e("span", { className: D("font-bold tracking-tight", f), children: w })
       }
     ),
     l && /* @__PURE__ */ e(
       "span",
       {
-        className: M(
+        className: D(
           "absolute bottom-0 right-0 rounded-full ring-2 ring-white dark:ring-neutral-900",
           x,
           l === "online" && "bg-emerald-500",
@@ -269,9 +269,9 @@ function nt({
     )
   ] });
 }
-const zn = Pt(null);
+const Sn = Pt(null);
 function os() {
-  const t = Rt(zn);
+  const t = Rt(Sn);
   if (!t)
     throw new Error("Los subcomponentes de Dialog deben usarse dentro de <Dialog>");
   return t;
@@ -285,7 +285,7 @@ function fr({ open: t, onOpenChange: r, children: n }) {
     return document.body.style.overflow = "hidden", window.addEventListener("keydown", a), () => {
       document.body.style.overflow = s, window.removeEventListener("keydown", a);
     };
-  }, [t, r]), /* @__PURE__ */ e(zn.Provider, { value: { open: t, onOpenChange: r }, children: n });
+  }, [t, r]), /* @__PURE__ */ e(Sn.Provider, { value: { open: t, onOpenChange: r }, children: n });
 }
 function pr({ className: t, children: r, showClose: n = !0, ...a }) {
   const { open: s, onOpenChange: l } = os(), o = W(null);
@@ -303,7 +303,7 @@ function pr({ className: t, children: r, showClose: n = !0, ...a }) {
           {
             role: "dialog",
             "aria-modal": "true",
-            className: M(
+            className: D(
               "relative w-full max-w-lg rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden transition-all animate-in zoom-in-95 duration-150 text-neutral-900 dark:text-neutral-100",
               t
             ),
@@ -329,20 +329,20 @@ function pr({ className: t, children: r, showClose: n = !0, ...a }) {
   );
 }
 function ar({ className: t, ...r }) {
-  return /* @__PURE__ */ e("div", { className: M("flex flex-col gap-1.5 text-left p-5 pb-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/70", t), ...r });
+  return /* @__PURE__ */ e("div", { className: D("flex flex-col gap-1.5 text-left p-5 pb-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/70", t), ...r });
 }
 function sr({ className: t, ...r }) {
-  return /* @__PURE__ */ e("h3", { className: M("text-base font-bold tracking-tight text-neutral-900 dark:text-neutral-100", t), ...r });
+  return /* @__PURE__ */ e("h3", { className: D("text-base font-bold tracking-tight text-neutral-900 dark:text-neutral-100", t), ...r });
 }
 function ir({ className: t, ...r }) {
-  return /* @__PURE__ */ e("p", { className: M("text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed", t), ...r });
+  return /* @__PURE__ */ e("p", { className: D("text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed", t), ...r });
 }
 function lr({ className: t, ...r }) {
-  return /* @__PURE__ */ e("div", { className: M("flex items-center justify-end gap-2 p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/70", t), ...r });
+  return /* @__PURE__ */ e("div", { className: D("flex items-center justify-end gap-2 p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/70", t), ...r });
 }
-const _n = Pt(null);
-function An() {
-  const t = Rt(_n);
+const zn = Pt(null);
+function _n() {
+  const t = Rt(zn);
   if (!t)
     throw new Error("Los subcomponentes de AlertDialog deben usarse dentro de <AlertDialog>");
   return t;
@@ -356,10 +356,10 @@ function cs({ open: t, onOpenChange: r, children: n }) {
     return document.body.style.overflow = "hidden", window.addEventListener("keydown", a), () => {
       document.body.style.overflow = s, window.removeEventListener("keydown", a);
     };
-  }, [t, r]), /* @__PURE__ */ e(_n.Provider, { value: { open: t, onOpenChange: r }, children: n });
+  }, [t, r]), /* @__PURE__ */ e(zn.Provider, { value: { open: t, onOpenChange: r }, children: n });
 }
 function ds({ className: t, children: r, ...n }) {
-  const { open: a, onOpenChange: s } = An(), l = W(null);
+  const { open: a, onOpenChange: s } = _n(), l = W(null);
   return !a || typeof window > "u" ? null : qr(
     /* @__PURE__ */ e(
       "div",
@@ -374,7 +374,7 @@ function ds({ className: t, children: r, ...n }) {
           {
             role: "alertdialog",
             "aria-modal": "true",
-            className: M(
+            className: D(
               "relative w-full max-w-md rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-2xl p-5 text-neutral-900 dark:text-neutral-100 transition-all animate-in zoom-in-95 duration-150",
               t
             ),
@@ -388,16 +388,16 @@ function ds({ className: t, children: r, ...n }) {
   );
 }
 function us({ className: t, ...r }) {
-  return /* @__PURE__ */ e("div", { className: M("flex flex-col gap-2 text-left", t), ...r });
+  return /* @__PURE__ */ e("div", { className: D("flex flex-col gap-2 text-left", t), ...r });
 }
 function ms({ className: t, ...r }) {
-  return /* @__PURE__ */ e("h3", { className: M("text-sm font-bold text-neutral-900 dark:text-neutral-100", t), ...r });
+  return /* @__PURE__ */ e("h3", { className: D("text-sm font-bold text-neutral-900 dark:text-neutral-100", t), ...r });
 }
 function hs({ className: t, ...r }) {
-  return /* @__PURE__ */ e("p", { className: M("text-xs leading-relaxed text-neutral-500 dark:text-neutral-400", t), ...r });
+  return /* @__PURE__ */ e("p", { className: D("text-xs leading-relaxed text-neutral-500 dark:text-neutral-400", t), ...r });
 }
 function fs({ className: t, ...r }) {
-  return /* @__PURE__ */ e("div", { className: M("flex items-center justify-end gap-2 mt-4", t), ...r });
+  return /* @__PURE__ */ e("div", { className: D("flex items-center justify-end gap-2 mt-4", t), ...r });
 }
 function ps({
   className: t,
@@ -405,7 +405,7 @@ function ps({
   children: n,
   ...a
 }) {
-  const { onOpenChange: s } = An();
+  const { onOpenChange: s } = _n();
   return /* @__PURE__ */ e(
     ge,
     {
@@ -414,7 +414,7 @@ function ps({
       onClick: (l) => {
         s(!1), r == null || r(l);
       },
-      className: M("text-xs", t),
+      className: D("text-xs", t),
       ...a,
       children: n || "Cancelar"
     }
@@ -426,17 +426,17 @@ function bs({
   size: n = "sm",
   ...a
 }) {
-  return /* @__PURE__ */ e(ge, { variant: r, size: n, className: M("text-xs font-semibold", t), ...a });
+  return /* @__PURE__ */ e(ge, { variant: r, size: n, className: D("text-xs font-semibold", t), ...a });
 }
 Pt(null);
-const En = Pt(null);
+const An = Pt(null);
 function xs() {
-  const t = Rt(En);
+  const t = Rt(An);
   if (!t)
     throw new Error("Los subcomponentes de Tabs deben usarse dentro de <Tabs>");
   return t;
 }
-function In({
+function En({
   value: t,
   defaultValue: r = "",
   onValueChange: n,
@@ -445,13 +445,13 @@ function In({
   ...l
 }) {
   const [o, d] = k(r), u = t !== void 0, m = u ? t : o, c = u ? n : d;
-  return /* @__PURE__ */ e(En.Provider, { value: { value: m, onValueChange: c }, children: /* @__PURE__ */ e("div", { className: M("flex flex-col gap-2 w-full", a), ...l, children: s }) });
+  return /* @__PURE__ */ e(An.Provider, { value: { value: m, onValueChange: c }, children: /* @__PURE__ */ e("div", { className: D("flex flex-col gap-2 w-full", a), ...l, children: s }) });
 }
-function Tn({ className: t, children: r, ...n }) {
+function In({ className: t, children: r, ...n }) {
   return /* @__PURE__ */ e(
     "div",
     {
-      className: M(
+      className: D(
         "flex w-full items-center justify-center rounded-xl bg-neutral-100 dark:bg-neutral-800/80 p-1 text-neutral-500 dark:text-neutral-400 gap-1",
         t
       ),
@@ -469,7 +469,7 @@ function or({ value: t, className: r, children: n, ...a }) {
       role: "tab",
       "aria-selected": o,
       onClick: () => l(t),
-      className: M(
+      className: D(
         "flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-all focus-visible:outline-none cursor-pointer",
         o ? "bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 shadow-xs font-semibold" : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-black/5 dark:hover:bg-white/5",
         r
@@ -484,7 +484,7 @@ const Jt = ur(
     "div",
     {
       ref: a,
-      className: M(
+      className: D(
         "relative overflow-y-auto overflow-x-hidden [scrollbar-width:thin] [scrollbar-color:rgba(156,163,175,0)_transparent] [transition:scrollbar-color_200ms_ease] hover:[scrollbar-color:rgba(156,163,175,0.7)_transparent]",
         t
       ),
@@ -504,7 +504,7 @@ function gs({
     {
       role: "separator",
       "aria-orientation": t,
-      className: M(
+      className: D(
         "shrink-0 bg-neutral-200 dark:bg-neutral-800",
         t === "horizontal" ? "h-px w-full" : "h-full w-px",
         r
@@ -517,7 +517,7 @@ function vs({ className: t, ...r }) {
   return /* @__PURE__ */ e(
     "div",
     {
-      className: M(
+      className: D(
         "rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm text-neutral-900 dark:text-neutral-100",
         t
       ),
@@ -529,7 +529,7 @@ function me({ className: t, ...r }) {
   return /* @__PURE__ */ e(
     "div",
     {
-      className: M(
+      className: D(
         "animate-pulse rounded-lg bg-neutral-200/80 dark:bg-neutral-800/80",
         t
       ),
@@ -983,7 +983,7 @@ class Cs {
     }, 33);
   }
   handleJsonEvent(r) {
-    var a, s, l, o, d, u, m, c, h, f, p, x, w, g, v, b, y, S, $, z, I, J, U, T, B, A, P, D, j, q, Z, X, de, N, C, V, E, H;
+    var a, s, l, o, d, u, m, c, h, f, p, x, w, g, v, b, y, S, $, z, I, J, U, M, B, A, P, T, j, q, Z, X, de, N, C, V, E, H;
     switch (r.type) {
       case "session.ready":
         (s = (a = this.callbacks).onReady) == null || s.call(a, r), r.caller_context && ((o = (l = this.callbacks).onCallerContext) == null || o.call(l, r.caller_context));
@@ -1013,14 +1013,14 @@ class Cs {
         (J = (I = this.callbacks).onImageReceived) == null || J.call(I, r);
         break;
       case "guide.sent":
-        (T = (U = this.callbacks).onGuideSent) == null || T.call(U, r);
+        (M = (U = this.callbacks).onGuideSent) == null || M.call(U, r);
         break;
       case "barge_in":
       case "assistant.interrupted":
         this.audioEngine.stopPlaybackImmediately(), (A = (B = this.callbacks).onBargeIn) == null || A.call(B);
         break;
       case "call.outcome":
-        (D = (P = this.callbacks).onOutcome) == null || D.call(P, r);
+        (T = (P = this.callbacks).onOutcome) == null || T.call(P, r);
         break;
       case "session.reconnecting":
         (q = (j = this.callbacks).onReconnecting) == null || q.call(j, r);
@@ -1186,7 +1186,7 @@ function Ss({
   onCallEnded: u
 }) {
   var en, tn;
-  const m = Kr(), [c, h] = k("idle"), [f, p] = k("Conectando con el Asistente de Voz..."), [x, w] = k(!1), [g, v] = k(!1), [b, y] = k(0), [S, $] = k(null), [z, I] = k(null), [J, U] = k(null), [T, B] = k(null), [A, P] = k(0), [D, j] = k(0), [q, Z] = k([]), [X, de] = k(null), [N, C] = k(null), [V, E] = k(null), [H, F] = k(null), [ce, xe] = k(null), [te, we] = k(!1), [pe, ue] = k(null), [Ve, Le] = k("completed"), [Ce, Me] = k(null), [We, Re] = k(!1), [Ue, Xe] = k(!1), [bt, st] = k(null), [ut, it] = k(null), [R, be] = k("environment"), [he, se] = k(null), [ee, De] = k(""), [Ie, rt] = k(0), ye = W(null), mt = W(null), Q = W("idle"), lt = W(null), xt = W(null), L = W(!1), Ne = W("completed"), Se = W(null), _e = W(d), Ae = W(u), Pe = W(null), G = W(null), ie = W(null), ne = W(!1);
+  const m = Kr(), [c, h] = k("idle"), [f, p] = k("Conectando con el Asistente de Voz..."), [x, w] = k(!1), [g, v] = k(!1), [b, y] = k(0), [S, $] = k(null), [z, I] = k(null), [J, U] = k(null), [M, B] = k(null), [A, P] = k(0), [T, j] = k(0), [q, Z] = k([]), [X, de] = k(null), [N, C] = k(null), [V, E] = k(null), [H, F] = k(null), [ce, xe] = k(null), [te, we] = k(!1), [pe, ue] = k(null), [Ve, Le] = k("completed"), [Ce, Te] = k(null), [We, Re] = k(!1), [Ue, Xe] = k(!1), [bt, st] = k(null), [ut, it] = k(null), [R, be] = k("environment"), [he, se] = k(null), [ee, De] = k(""), [Ie, rt] = k(0), ye = W(null), mt = W(null), Q = W("idle"), lt = W(null), xt = W(null), L = W(!1), Ne = W("completed"), Se = W(null), _e = W(d), Ae = W(u), Pe = W(null), G = W(null), ie = W(null), ne = W(!1);
   re(() => {
     Q.current = c;
   }, [c]), re(() => {
@@ -1255,7 +1255,7 @@ function Ss({
         ae.displayedLength = Math.min(_, ae.displayedLength + Be);
         const $e = ae.fullTargetText.slice(0, ae.displayedLength), ht = ae.displayedLength >= _ && ae.isFinal;
         Z((Ct) => {
-          const gt = Ct.findIndex((aa) => aa.id === ae.id);
+          const gt = Ct.findIndex((na) => na.id === ae.id);
           if (gt === -1) return Ct;
           const Nr = [...Ct];
           return Nr[gt] = {
@@ -1292,7 +1292,7 @@ function Ss({
       (oe = ye.current) == null || oe.cleanup(), ye.current = null, He(), qe(!1), K(), Pe.current = null, ne.current = !1, h("idle"), v(!1), xe(null), we(!1), U(null), B(null), P(0), j(0), se(null);
       return;
     }
-    L.current = !1, h("connecting"), Q.current = "connecting", p("Conectando con el Asistente de Voz..."), y(0), Z([]), qe(!1), K(), Pe.current = null, ne.current = !1, de(null), C(null), E(null), F(null), xe(null), we(!1), ue(null), Se.current = null, se(null), Le("completed"), Ne.current = "completed", Me(null), Re(!1), w(!1), v(!1), $(null), I(null);
+    L.current = !1, h("connecting"), Q.current = "connecting", p("Conectando con el Asistente de Voz..."), y(0), Z([]), qe(!1), K(), Pe.current = null, ne.current = !1, de(null), C(null), E(null), F(null), xe(null), we(!1), ue(null), Se.current = null, se(null), Le("completed"), Ne.current = "completed", Te(null), Re(!1), w(!1), v(!1), $(null), I(null);
     const O = new Cs(
       {
         wsUrl: o || ((Ee = m == null ? void 0 : m.config) == null ? void 0 : Ee.voiceWsUrl),
@@ -1429,7 +1429,7 @@ function Ss({
           p(le), ve(le, 4500);
         },
         onFinalized: (_) => {
-          He(), qe(!0), K(), xe(null), we(!1), Me(_), _.outcome && (Le(_.outcome), Ne.current = _.outcome), _.finalize && (ue(_.finalize), Se.current = _.finalize), h("ended"), Q.current = "ended", v(!1), p(_.message || "Llamada finalizada.");
+          He(), qe(!0), K(), xe(null), we(!1), Te(_), _.outcome && (Le(_.outcome), Ne.current = _.outcome), _.finalize && (ue(_.finalize), Se.current = _.finalize), h("ended"), Q.current = "ended", v(!1), p(_.message || "Llamada finalizada.");
         },
         onError: (_) => {
           Q.current !== "ended" && (p(_.message), Q.current === "connecting" && (h("error"), Q.current = "error"));
@@ -1497,12 +1497,12 @@ function Ss({
     } catch (oe) {
       console.warn("[useVoiceCall] Error durante hangup:", oe);
     }
-  }, [Oe, He]), Vn = Y(
+  }, [Oe, He]), On = Y(
     (O, oe) => {
       Oe(O, oe);
     },
     [Oe]
-  ), Gn = Y(
+  ), Vn = Y(
     (O) => {
       if (!O) {
         if (Q.current === "ended") {
@@ -1519,7 +1519,7 @@ function Ss({
       d(O);
     },
     [Oe, d]
-  ), Kn = Y(
+  ), Gn = Y(
     (O) => {
       O == null || O.preventDefault();
       const oe = ee.trim();
@@ -1541,7 +1541,7 @@ function Ss({
       ]), De("");
     },
     [ee, qe]
-  ), Jn = Y(async () => {
+  ), Kn = Y(async () => {
     if (!(We || !ye.current))
       try {
         Re(!0);
@@ -1596,10 +1596,10 @@ function Ss({
       }
     },
     [R, K]
-  ), Xn = Y(() => {
+  ), Jn = Y(() => {
     const O = R === "environment" ? "user" : "environment";
     be(O), br(O);
-  }, [R, br]), Yn = Y(() => {
+  }, [R, br]), Xn = Y(() => {
     K();
   }, [K]), xr = Y(
     (O) => {
@@ -1617,13 +1617,13 @@ function Ss({
       !O || !ye.current || (ye.current.sendImage(O, "image/jpeg"), K(), ve("Foto enviada al asistente"));
     },
     [K, ve]
-  ), Qn = Y(
+  ), Yn = Y(
     (O) => {
       const oe = xr(O);
       oe && gr(oe.dataUrl);
     },
     [xr, gr]
-  ), Zn = Y(
+  ), Qn = Y(
     (O) => {
       var ae;
       const oe = (ae = O.target.files) == null ? void 0 : ae[0];
@@ -1646,9 +1646,9 @@ function Ss({
       }, Ee.readAsDataURL(oe), O.target.value = "";
     },
     [K, ve]
-  ), ea = Y(() => {
+  ), Zn = Y(() => {
     !ye.current || Q.current === "ended" || Q.current === "connecting" || (we(!0), ye.current.simulateMicroCut(2e3));
-  }, []), ta = Ge(() => {
+  }, []), ea = Ge(() => {
     const O = Math.floor(b / 60), oe = b % 60;
     return `${String(O).padStart(2, "0")}:${String(oe).padStart(2, "0")}`;
   }, [b]), vr = Ge(() => {
@@ -1662,7 +1662,7 @@ function Ss({
       posLocation: ((ae = X == null ? void 0 : X.user) == null ? void 0 : ae.place_name) || null,
       openTicketsCount: ((_ = X == null ? void 0 : X.recent_open_tickets) == null ? void 0 : _.length) || 0
     };
-  }, [he, fe, X, pe, Ce]), ra = Ge(() => he || vr.sessionId || fe || r, [he, vr.sessionId, fe, r]), wr = c === "ended", yr = c === "connecting" || c === "requesting_permission" || c === "idle", na = Ge(() => x || yr || wr || S === !1 ? 0 : A < 0.02 ? 1 : Math.min(8, Math.max(1, Math.round(A * 10) + 1)), [x, yr, wr, S, A]);
+  }, [he, fe, X, pe, Ce]), ta = Ge(() => he || vr.sessionId || fe || r, [he, vr.sessionId, fe, r]), wr = c === "ended", yr = c === "connecting" || c === "requesting_permission" || c === "idle", ra = Ge(() => x || yr || wr || S === !1 ? 0 : A < 0.02 ? 1 : Math.min(8, Math.max(1, Math.round(A * 10) + 1)), [x, yr, wr, S, A]);
   return {
     callState: c,
     statusText: f,
@@ -1672,16 +1672,16 @@ function Ss({
     isEnded: wr,
     isConnecting: yr,
     durationSeconds: b,
-    formattedDuration: ta,
+    formattedDuration: ea,
     hasPermission: S,
     micError: z,
-    activeSessionId: ra,
+    activeSessionId: ta,
     closeModalSafely: Oe,
     analyserNode: J,
-    outputAnalyserNode: T,
+    outputAnalyserNode: M,
     userRms: A,
-    botRms: D,
-    activeVUSegments: na,
+    botRms: T,
+    activeVUSegments: ra,
     transcripts: q,
     contextBadges: vr,
     callerContext: X,
@@ -1703,18 +1703,18 @@ function Ss({
     handleToggleMute: ze,
     handleHeroMicClick: ot,
     handleHangup: kt,
-    handleDismissEndedCall: Vn,
-    handleDialogCloseAttempt: Gn,
-    handleSendTextPrompt: Kn,
-    handleCaptureScreen: Jn,
+    handleDismissEndedCall: On,
+    handleDialogCloseAttempt: Vn,
+    handleSendTextPrompt: Gn,
+    handleCaptureScreen: Kn,
     handleOpenCamera: br,
-    handleSwitchCamera: Xn,
+    handleSwitchCamera: Jn,
     handleCaptureCameraPreview: xr,
     handleSendCapturedDataUrl: gr,
-    handleTakeCameraPhoto: Qn,
-    handleCloseCamera: Yn,
-    handlePhotoUpload: Zn,
-    handleSimulateMicroCut: ea,
+    handleTakeCameraPhoto: Yn,
+    handleCloseCamera: Xn,
+    handlePhotoUpload: Qn,
+    handleSimulateMicroCut: Zn,
     requestMicrophone: Nt
   };
 }
@@ -1733,7 +1733,7 @@ function zs({
         /* @__PURE__ */ e(
           "span",
           {
-            className: M(
+            className: D(
               "absolute bottom-0 right-0 size-3 rounded-full ring-2 ring-white",
               r ? "bg-blue-500 animate-ping" : l ? "bg-amber-500 animate-ping" : n ? "bg-neutral-400" : "bg-emerald-500 animate-pulse"
             )
@@ -1758,7 +1758,7 @@ function zs({
             ] })
           ] }),
           s.posLocation && !r && !n && /* @__PURE__ */ i("span", { className: "hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-neutral-100 text-neutral-600 border border-neutral-200/80 max-w-44 truncate", children: [
-            /* @__PURE__ */ e(da, { className: "size-2.5 text-blue-500 shrink-0" }),
+            /* @__PURE__ */ e(ca, { className: "size-2.5 text-blue-500 shrink-0" }),
             /* @__PURE__ */ e("span", { className: "truncate", children: s.posLocation })
           ] })
         ] }),
@@ -1791,17 +1791,17 @@ function _s({
     if (!v) return;
     const b = window.devicePixelRatio || 1, y = g.getBoundingClientRect();
     g.width = y.width * b, g.height = y.height * b, v.scale(b, b);
-    const S = y.width, $ = y.height, z = $ / 2, I = 38, J = 2.5, U = 3, T = I * J + (I - 1) * U, B = Math.max(0, (S - T) / 2);
+    const S = y.width, $ = y.height, z = $ / 2, I = 38, J = 2.5, U = 3, M = I * J + (I - 1) * U, B = Math.max(0, (S - M) / 2);
     (!p.current || p.current.length !== I) && (p.current = new Float32Array(I), p.current.fill(2.5));
-    const A = (D, j, q, Z) => {
-      v.fillStyle = Z, v.beginPath(), typeof v.roundRect == "function" ? v.roundRect(D, j, J, q, J / 2) : v.rect(D, j, J, q), v.fill();
+    const A = (T, j, q, Z) => {
+      v.fillStyle = Z, v.beginPath(), typeof v.roundRect == "function" ? v.roundRect(T, j, J, q, J / 2) : v.rect(T, j, J, q), v.fill();
     }, P = () => {
       v.clearRect(0, 0, S, $);
-      const D = p.current;
+      const T = p.current;
       if (t === "muted" || r || d === !1) {
         const j = "rgba(209, 213, 219, 0.65)";
         for (let q = 0; q < I; q++) {
-          D[q] = 2.5;
+          T[q] = 2.5;
           const Z = B + q * (J + U);
           A(Z, z - 1.25, 2.5, j);
         }
@@ -1834,8 +1834,8 @@ function _s({
             4,
             de * (0.6 + ce * 0.8) * H * Math.abs(xe)
           );
-          D[C] += (te - D[C]) * 0.38;
-          const we = Math.max(3.5, Math.min($ - 4, D[C]));
+          T[C] += (te - T[C]) * 0.38;
+          const we = Math.max(3.5, Math.min($ - 4, T[C]));
           A(V, z - we / 2, we, N);
         }
       } else if ((t === "listening" || t === "connected") && s) {
@@ -1851,14 +1851,14 @@ function _s({
             j.length - 1,
             Math.floor((1 - H * 0.75) * (j.length * 0.6))
           ), ce = j[F] / 255, xe = X ? Math.max(2.5, (ce * 26 + Z * 10) * E * 1.6) : 2.5;
-          D[N] += (xe - D[N]) * 0.35;
-          const te = Math.max(2.5, Math.min($ - 4, D[N]));
+          T[N] += (xe - T[N]) * 0.35;
+          const te = Math.max(2.5, Math.min($ - 4, T[N]));
           A(C, z - te / 2, te, de);
         }
       } else {
         const j = t === "connecting" || t === "thinking" || t === "reconnecting" ? "rgba(16, 185, 129, 0.4)" : "rgba(209, 213, 219, 0.65)";
         for (let q = 0; q < I; q++) {
-          D[q] = 2.5;
+          T[q] = 2.5;
           const Z = B + q * (J + U);
           A(Z, z - 1.25, 2.5, j);
         }
@@ -1897,7 +1897,7 @@ function As({
     /* @__PURE__ */ i(
       "div",
       {
-        className: M("flex flex-col max-w-[145px] sm:max-w-[175px] shrink-0", h && "cursor-pointer"),
+        className: D("flex flex-col max-w-[145px] sm:max-w-[175px] shrink-0", h && "cursor-pointer"),
         onClick: h ? c : void 0,
         title: h ? "Haz clic para permitir acceso al micrófono" : void 0,
         children: [
@@ -1938,7 +1938,7 @@ function As({
       /* @__PURE__ */ e("div", { className: "flex items-center gap-0.5", children: [...Array(8)].map((v, b) => /* @__PURE__ */ e(
         "span",
         {
-          className: M(
+          className: D(
             "w-1.5 h-2.5 rounded-xs transition-colors duration-75",
             !h && !n && b < u ? "bg-emerald-500" : "bg-neutral-200"
           )
@@ -2133,7 +2133,7 @@ function Is({
               title: "Adjuntar imagen o foto desde tu equipo",
               "aria-label": "Adjuntar imagen",
               className: "flex size-8 items-center justify-center rounded-xl text-neutral-500 hover:bg-neutral-100 hover:text-violet-600 transition-colors shrink-0 cursor-pointer",
-              children: /* @__PURE__ */ e(ua, { className: "size-4" })
+              children: /* @__PURE__ */ e(da, { className: "size-4" })
             }
           ),
           /* @__PURE__ */ e(
@@ -2159,25 +2159,7 @@ function Is({
               title: "Compartir Pantalla (Snap-to-Diagnose)",
               "aria-label": "Compartir Pantalla",
               className: "flex size-8 items-center justify-center rounded-xl text-neutral-500 hover:bg-neutral-100 hover:text-violet-600 transition-colors shrink-0 cursor-pointer disabled:opacity-50",
-              children: s ? /* @__PURE__ */ e(Je, { className: "size-4 animate-spin text-violet-600" }) : /* @__PURE__ */ e(ma, { className: "size-4" })
-            }
-          ),
-          f && /* @__PURE__ */ i(
-            "button",
-            {
-              type: "button",
-              onClick: f,
-              disabled: l,
-              title: "Simular micro-corte de red (2s)",
-              "aria-label": "Test Micro-corte",
-              className: M(
-                "flex items-center gap-1 h-8 px-2 rounded-xl text-[11px] font-medium transition-colors shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed",
-                l ? "bg-amber-50 text-amber-700 border border-amber-200" : "text-neutral-500 hover:bg-amber-50 hover:text-amber-700"
-              ),
-              children: [
-                /* @__PURE__ */ e(yn, { className: M("size-3.5", l && "animate-pulse") }),
-                /* @__PURE__ */ e("span", { children: "Micro-corte" })
-              ]
+              children: s ? /* @__PURE__ */ e(Je, { className: "size-4 animate-spin text-violet-600" }) : /* @__PURE__ */ e(ua, { className: "size-4" })
             }
           ),
           /* @__PURE__ */ e(
@@ -2207,7 +2189,7 @@ function Is({
               disabled: !a.trim(),
               title: "Enviar mensaje de texto al asistente",
               className: "flex size-8 items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700 disabled:bg-blue-300 disabled:cursor-not-allowed transition-all shadow-xs shrink-0 cursor-pointer active:scale-95",
-              children: /* @__PURE__ */ e(Nn, { className: "size-3.5" })
+              children: /* @__PURE__ */ e(yn, { className: "size-3.5" })
             }
           )
         ]
@@ -2223,7 +2205,7 @@ function Is({
             title: "Minimizar llamada",
             "aria-label": "Minimizar llamada",
             className: "flex size-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer active:scale-95",
-            children: /* @__PURE__ */ e(ha, { className: "size-4.5" })
+            children: /* @__PURE__ */ e(ma, { className: "size-4.5" })
           }
         ),
         /* @__PURE__ */ e("span", { className: "text-[10px] font-medium leading-none text-neutral-400", children: "Minimizar" })
@@ -2236,7 +2218,7 @@ function Is({
             onClick: p,
             title: v ? "Permiso de micrófono no otorgado. Haz clic para solicitar permiso" : t ? "Micrófono silenciado (clic para activar)" : "Micrófono activo (clic para silenciar)",
             "aria-label": v ? "Sin permiso" : t ? "Micrófono silenciado" : "Micrófono activo",
-            className: M(
+            className: D(
               "flex size-13 items-center justify-center rounded-full border transition-all cursor-pointer active:scale-95",
               v ? "bg-neutral-100 text-amber-600 border-amber-200 hover:bg-neutral-200/60" : t ? "bg-neutral-100 text-neutral-400 border-neutral-200 hover:bg-neutral-200/70 hover:text-neutral-600" : n > 0.08 ? "bg-neutral-900 text-white border-neutral-900 scale-[1.03]" : "bg-neutral-800 text-white border-neutral-800 hover:bg-neutral-900"
             ),
@@ -2246,7 +2228,7 @@ function Is({
         /* @__PURE__ */ e(
           "span",
           {
-            className: M(
+            className: D(
               "text-[10px] font-medium leading-none",
               v ? "text-amber-600" : t ? "text-neutral-400" : "text-neutral-600"
             ),
@@ -2275,7 +2257,7 @@ function Is({
     ] })
   ] });
 }
-function Ts({ statusText: t, onCancel: r }) {
+function Ms({ statusText: t, onCancel: r }) {
   return /* @__PURE__ */ i("div", { className: "flex flex-col flex-1", children: [
     /* @__PURE__ */ i("div", { className: "flex flex-1 flex-col items-center justify-center text-center p-8 min-h-[300px]", children: [
       /* @__PURE__ */ i("div", { className: "relative mb-5", children: [
@@ -2342,7 +2324,7 @@ function pt(t, r) {
     mutateAsync: p
   };
 }
-const Ms = (t) => Ke({
+const Ts = (t) => Ke({
   url: `${At("helpdesk", "v1")}/requests/chat-support`,
   method: "POST",
   data: t
@@ -2385,12 +2367,12 @@ const Ms = (t) => Ke({
     return a;
   }, []);
   return pt(t);
-}, Mr = "sdi_messenger_conversation_sessions";
+}, Tr = "sdi_messenger_conversation_sessions";
 function Xt() {
   if (typeof window > "u" || !window.localStorage)
     return {};
   try {
-    const t = window.localStorage.getItem(Mr);
+    const t = window.localStorage.getItem(Tr);
     if (!t) return {};
     const r = JSON.parse(t);
     return r && typeof r == "object" ? r : {};
@@ -2398,18 +2380,18 @@ function Xt() {
     return {};
   }
 }
-function Dn(t) {
+function Tn(t) {
   if (!(typeof window > "u" || !window.localStorage))
     try {
-      Object.keys(t).length === 0 ? window.localStorage.removeItem(Mr) : window.localStorage.setItem(Mr, JSON.stringify(t));
+      Object.keys(t).length === 0 ? window.localStorage.removeItem(Tr) : window.localStorage.setItem(Tr, JSON.stringify(t));
     } catch {
     }
 }
-function Mt(t, r) {
+function Tt(t, r) {
   const n = String(t).trim(), a = String(r).trim();
   if (!n || !a) return;
   const s = Xt();
-  s[n] !== a && (s[n] = a, Dn(s));
+  s[n] !== a && (s[n] = a, Tn(s));
 }
 function Ht(t) {
   const r = String(t).trim();
@@ -2432,7 +2414,7 @@ function wt(t) {
   const r = String(t).trim();
   if (!r) return;
   const n = Xt();
-  r in n && (delete n[r], Dn(n));
+  r in n && (delete n[r], Tn(n));
 }
 const ln = {
   1: "Muy insatisfecho",
@@ -2455,8 +2437,8 @@ function Fs({
   const u = n.startsWith("escalated"), m = n === "resolved", [c, h] = k(5), [f, p] = k(0), [x, w] = k(!0), [g, v] = k(""), [b, y] = k(null), [S, $] = k(!1), [z, I] = k(null), {
     mutateAsync: J,
     isLoading: U,
-    error: T
-  } = Mn(), [B, A] = k(!1), P = U || B, D = f || c, j = async (X) => {
+    error: M
+  } = Mn(), [B, A] = k(!1), P = U || B, T = f || c, j = async (X) => {
     var C, V;
     if (X.preventDefault(), y(null), I(null), c < 1 || c > 5) {
       y("Por favor selecciona una calificación de 1 a 5 estrellas.");
@@ -2482,7 +2464,7 @@ function Fs({
           for (const [F, ce] of Object.entries(H))
             ce === de && wt(F);
         }
-        Te.success(
+        Me.success(
           (E == null ? void 0 : E.message) || "¡Gracias por tu calificación! La atención ha sido marcada como resuelta.",
           E != null && E.ticket ? { description: `Ticket #${E.ticket.number || E.ticket.id}` } : void 0
         );
@@ -2490,7 +2472,7 @@ function Fs({
       $(!0);
     } catch (E) {
       const H = ((V = (C = E == null ? void 0 : E.response) == null ? void 0 : C.data) == null ? void 0 : V.message) || (E == null ? void 0 : E.message) || "Error al registrar la calificación de la atención";
-      I(H), Te.error(H);
+      I(H), Me.error(H);
     } finally {
       A(!1);
     }
@@ -2506,7 +2488,7 @@ function Fs({
       /* @__PURE__ */ e("div", { className: "flex items-center gap-1", children: [1, 2, 3, 4, 5].map((X) => /* @__PURE__ */ e(
         Ir,
         {
-          className: M(
+          className: D(
             "size-4",
             X <= c ? "fill-amber-400 text-amber-400" : "fill-transparent text-neutral-300 dark:text-neutral-600"
           )
@@ -2558,9 +2540,9 @@ function Fs({
       ] })
     ] }),
     /* @__PURE__ */ i("form", { onSubmit: j, className: "mt-4 sm:mt-5 flex flex-col text-left space-y-3.5 max-w-md mx-auto w-full", children: [
-      (b || z || T) && /* @__PURE__ */ i("div", { className: "flex items-start gap-2 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50/90 dark:bg-red-950/40 p-2.5 text-xs text-red-700 dark:text-red-300 shadow-2xs", children: [
+      (b || z || M) && /* @__PURE__ */ i("div", { className: "flex items-start gap-2 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50/90 dark:bg-red-950/40 p-2.5 text-xs text-red-700 dark:text-red-300 shadow-2xs", children: [
         /* @__PURE__ */ e(Vt, { className: "size-4 shrink-0 mt-0.5 text-red-600 dark:text-red-400" }),
-        /* @__PURE__ */ e("span", { className: "leading-snug", children: b || z || ((Z = (q = T == null ? void 0 : T.response) == null ? void 0 : q.data) == null ? void 0 : Z.message) || (T == null ? void 0 : T.message) })
+        /* @__PURE__ */ e("span", { className: "leading-snug", children: b || z || ((Z = (q = M == null ? void 0 : M.response) == null ? void 0 : q.data) == null ? void 0 : Z.message) || (M == null ? void 0 : M.message) })
       ] }),
       /* @__PURE__ */ i("div", { className: "flex flex-col items-center justify-center rounded-2xl border border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-800/40 p-3.5 space-y-2 text-center", children: [
         /* @__PURE__ */ e("span", { className: "text-xs font-semibold text-neutral-800 dark:text-neutral-200", children: "¿Qué tan útil fue la atención recibida?" }),
@@ -2570,7 +2552,7 @@ function Fs({
             className: "flex items-center gap-2",
             onMouseLeave: () => p(0),
             children: [1, 2, 3, 4, 5].map((X) => {
-              const de = X <= D;
+              const de = X <= T;
               return /* @__PURE__ */ e(
                 "button",
                 {
@@ -2585,7 +2567,7 @@ function Fs({
                   children: /* @__PURE__ */ e(
                     Ir,
                     {
-                      className: M(
+                      className: D(
                         "size-7 sm:size-8 transition-colors",
                         de ? "fill-amber-400 text-amber-400 drop-shadow-2xs" : "fill-transparent text-neutral-300 dark:text-neutral-600 hover:text-amber-300"
                       )
@@ -2597,7 +2579,7 @@ function Fs({
             })
           }
         ),
-        /* @__PURE__ */ e("span", { className: "text-xs font-medium text-amber-600 dark:text-amber-400 min-h-4", children: ln[D] || "" }),
+        /* @__PURE__ */ e("span", { className: "text-xs font-medium text-amber-600 dark:text-amber-400 min-h-4", children: ln[T] || "" }),
         /* @__PURE__ */ i("div", { className: "pt-1 flex items-center justify-center gap-2", children: [
           /* @__PURE__ */ i(
             "button",
@@ -2605,12 +2587,12 @@ function Fs({
               type: "button",
               disabled: P,
               onClick: () => w(!0),
-              className: M(
+              className: D(
                 "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-all cursor-pointer",
                 x ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs" : "bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700 hover:border-emerald-500"
               ),
               children: [
-                /* @__PURE__ */ e(fa, { className: "size-3.5" }),
+                /* @__PURE__ */ e(ha, { className: "size-3.5" }),
                 /* @__PURE__ */ e("span", { children: "Resolvió mi duda" })
               ]
             }
@@ -2621,12 +2603,12 @@ function Fs({
               type: "button",
               disabled: P,
               onClick: () => w(!1),
-              className: M(
+              className: D(
                 "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-all cursor-pointer",
                 x ? "bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700 hover:border-amber-500" : "bg-amber-600 text-white border-amber-600 shadow-2xs"
               ),
               children: [
-                /* @__PURE__ */ e(pa, { className: "size-3.5" }),
+                /* @__PURE__ */ e(fa, { className: "size-3.5" }),
                 /* @__PURE__ */ e("span", { children: "No resolvió" })
               ]
             }
@@ -2723,7 +2705,7 @@ function $s({
     /* @__PURE__ */ i(
       "div",
       {
-        className: M(
+        className: D(
           "sdi-messenger-root fixed left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 p-2 pl-3 rounded-full bg-white/95 backdrop-blur-md border border-neutral-200/90 shadow-2xl transition-all duration-300 ease-out max-w-[95vw]",
           c === "top" ? "top-5 animate-in slide-in-from-top-4" : "bottom-5 animate-in slide-in-from-bottom-4"
         ),
@@ -2733,7 +2715,7 @@ function $s({
             /* @__PURE__ */ e(
               "span",
               {
-                className: M(
+                className: D(
                   "absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full ring-2 ring-white animate-pulse",
                   s === !1 ? "bg-amber-500" : r === "speaking" ? "bg-blue-500" : r === "listening" ? "bg-emerald-500" : a ? "bg-amber-500" : "bg-neutral-400"
                 )
@@ -2748,7 +2730,7 @@ function $s({
             /* @__PURE__ */ e(
               "span",
               {
-                className: M(
+                className: D(
                   "text-[11px] font-medium truncate max-w-44 sm:max-w-64",
                   s === !1 ? "text-amber-700 font-semibold" : "text-emerald-600"
                 ),
@@ -2763,7 +2745,7 @@ function $s({
                 type: "button",
                 onClick: d,
                 title: a ? "Activar micrófono" : "Silenciar micrófono",
-                className: M(
+                className: D(
                   "size-8 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-2xs",
                   a ? "bg-amber-500 text-white" : "bg-neutral-100 hover:bg-neutral-200 text-neutral-700"
                 ),
@@ -2778,7 +2760,7 @@ function $s({
                 title: c === "top" ? "Mover isla abajo" : "Mover isla arriba",
                 "aria-label": c === "top" ? "Mover isla abajo" : "Mover isla arriba",
                 className: "size-8 rounded-full flex items-center justify-center bg-neutral-100 hover:bg-neutral-200 text-neutral-700 transition-all cursor-pointer shadow-2xs active:scale-95",
-                children: c === "top" ? /* @__PURE__ */ e(ba, { className: "size-3.5 text-neutral-600" }) : /* @__PURE__ */ e(xa, { className: "size-3.5 text-neutral-600" })
+                children: c === "top" ? /* @__PURE__ */ e(pa, { className: "size-3.5 text-neutral-600" }) : /* @__PURE__ */ e(ba, { className: "size-3.5 text-neutral-600" })
               }
             ),
             /* @__PURE__ */ e(
@@ -2788,7 +2770,7 @@ function $s({
                 onClick: u,
                 title: "Maximizar llamada",
                 className: "size-8 rounded-full flex items-center justify-center bg-neutral-100 hover:bg-neutral-200 text-neutral-700 transition-all cursor-pointer shadow-2xs",
-                children: /* @__PURE__ */ e(ga, { className: "size-3.5" })
+                children: /* @__PURE__ */ e(xa, { className: "size-3.5" })
               }
             ),
             /* @__PURE__ */ e(
@@ -2865,12 +2847,12 @@ function Us({
               "aria-label": "Espejar vista",
               "aria-pressed": f,
               title: "Espejar vista horizontalmente",
-              className: M(
+              className: D(
                 "flex min-h-8 min-w-8 items-center justify-center rounded-lg p-1.5 transition-colors cursor-pointer",
                 ct,
                 f ? "bg-violet-600/30 text-violet-200" : "text-neutral-300 hover:bg-neutral-800 hover:text-white"
               ),
-              children: /* @__PURE__ */ e(va, { className: "size-4", "aria-hidden": "true" })
+              children: /* @__PURE__ */ e(ga, { className: "size-4", "aria-hidden": "true" })
             }
           ),
           o && /* @__PURE__ */ e(
@@ -2880,11 +2862,11 @@ function Us({
               onClick: o,
               "aria-label": n === "environment" ? "Cambiar a cámara frontal" : "Cambiar a cámara trasera",
               title: n === "environment" ? "Cambiar a cámara frontal" : "Cambiar a cámara trasera",
-              className: M(
+              className: D(
                 "flex min-h-8 min-w-8 items-center justify-center rounded-lg p-1.5 text-neutral-300 hover:bg-neutral-800 hover:text-white transition-colors cursor-pointer",
                 ct
               ),
-              children: /* @__PURE__ */ e(wa, { className: "size-4", "aria-hidden": "true" })
+              children: /* @__PURE__ */ e(va, { className: "size-4", "aria-hidden": "true" })
             }
           )
         ] }),
@@ -2895,7 +2877,7 @@ function Us({
             onClick: u,
             "aria-label": "Cerrar cámara",
             title: "Cerrar cámara",
-            className: M(
+            className: D(
               "flex min-h-8 min-w-8 items-center justify-center rounded-lg p-1.5 text-neutral-300 hover:bg-neutral-800 hover:text-white transition-colors cursor-pointer",
               ct
             ),
@@ -2919,7 +2901,7 @@ function Us({
           autoPlay: !0,
           playsInline: !0,
           muted: !0,
-          className: M(
+          className: D(
             "block h-full w-full aspect-video object-cover transition-transform duration-200",
             f && "-scale-x-100"
           )
@@ -2947,7 +2929,7 @@ function Us({
         "div",
         {
           "aria-hidden": "true",
-          className: M(
+          className: D(
             "pointer-events-none absolute inset-0 bg-white transition-opacity duration-150",
             x ? "opacity-80" : "opacity-0"
           )
@@ -2980,12 +2962,12 @@ function Us({
         {
           type: "button",
           onClick: () => v(null),
-          className: M(
+          className: D(
             "inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs font-medium text-neutral-200 hover:bg-neutral-800 transition-colors cursor-pointer",
             ct
           ),
           children: [
-            /* @__PURE__ */ e(kn, { className: "size-3.5", "aria-hidden": "true" }),
+            /* @__PURE__ */ e(Nn, { className: "size-3.5", "aria-hidden": "true" }),
             /* @__PURE__ */ e("span", { children: "Repetir" })
           ]
         }
@@ -2995,12 +2977,12 @@ function Us({
         {
           type: "button",
           onClick: () => s(g.dataUrl),
-          className: M(
+          className: D(
             "inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer active:scale-95",
             ct
           ),
           children: [
-            /* @__PURE__ */ e(Nn, { className: "size-3.5", "aria-hidden": "true" }),
+            /* @__PURE__ */ e(yn, { className: "size-3.5", "aria-hidden": "true" }),
             /* @__PURE__ */ e("span", { children: "Enviar al Asistente" })
           ]
         }
@@ -3014,7 +2996,7 @@ function Us({
             var S;
             return (S = c.current) == null ? void 0 : S.click();
           },
-          className: M(
+          className: D(
             "inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs font-medium text-neutral-200 hover:bg-neutral-800 transition-colors cursor-pointer",
             ct
           ),
@@ -3030,7 +3012,7 @@ function Us({
           {
             type: "button",
             onClick: u,
-            className: M(
+            className: D(
               "min-h-9 rounded-xl px-3 py-1.5 text-xs font-medium text-neutral-300 hover:bg-neutral-800 transition-colors cursor-pointer",
               ct
             ),
@@ -3042,7 +3024,7 @@ function Us({
           {
             type: "button",
             onClick: y,
-            className: M(
+            className: D(
               "inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer active:scale-95",
               ct
             ),
@@ -3059,7 +3041,7 @@ function Us({
         {
           type: "button",
           onClick: u,
-          className: M(
+          className: D(
             "min-h-9 rounded-xl px-3 py-1.5 text-xs font-medium text-neutral-300 hover:bg-neutral-800 transition-colors cursor-pointer",
             ct
           ),
@@ -3072,7 +3054,7 @@ function Us({
           {
             type: "button",
             onClick: d,
-            className: M(
+            className: D(
               "inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs font-medium text-neutral-200 hover:bg-neutral-800 transition-colors cursor-pointer",
               ct
             ),
@@ -3090,7 +3072,7 @@ function Us({
               var S;
               return (S = c.current) == null ? void 0 : S.click();
             },
-            className: M(
+            className: D(
               "inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer active:scale-95",
               ct
             ),
@@ -3104,7 +3086,7 @@ function Us({
     ] }) })
   ] });
 }
-function Pn({
+function Dn({
   open: t,
   onOpenChange: r,
   sessionId: n,
@@ -3160,7 +3142,7 @@ function Pn({
               onSubmitRating: m
             }
           ) : c.isConnecting ? /* @__PURE__ */ e(
-            Ts,
+            Ms,
             {
               statusText: c.statusText,
               onCancel: c.handleHangup
@@ -3300,9 +3282,9 @@ function Xl({ config: t, children: r }) {
   re(() => {
     d && console.error(`[Chat] ${d.message}`);
   }, [d]), re(() => {
-    let T = !0;
+    let M = !0;
     return d || !n ? () => {
-      T = !1;
+      M = !1;
     } : (Qa({
       apiBaseUrl: a,
       authToken: n,
@@ -3317,16 +3299,16 @@ function Xl({ config: t, children: r }) {
           userId: j.attributes.user_auth_id,
           applicationId: s
         })).data.data) == null ? void 0 : A.map((X) => X.attributes.name)) ?? [];
-        T && (m(j), h(Z), p(b), w(null), v(null));
+        M && (m(j), h(Z), p(b), w(null), v(null));
       } catch (P) {
-        T && (console.error("Error al cargar el usuario en ChatProvider:", P), w(P instanceof Error ? P : new Error("Error al inicializar el chat")), v(b));
+        M && (console.error("Error al cargar el usuario en ChatProvider:", P), w(P instanceof Error ? P : new Error("Error al inicializar el chat")), v(b));
       }
     })(), () => {
-      T = !1;
+      M = !1;
     });
   }, [d, n, a, s, b]);
-  const y = (T) => {
-    m(T);
+  const y = (M) => {
+    m(M);
   }, S = Ge(() => u != null && u.id ? String(u.id) : "", [u]), $ = !!(u != null && u.id) && f === b, z = g === b && x !== null, U = {
     currentUser: u,
     currentUserId: S,
@@ -3345,7 +3327,7 @@ function Xl({ config: t, children: r }) {
 function qs() {
   const t = Hs();
   return t ? /* @__PURE__ */ e(
-    Pn,
+    Dn,
     {
       open: !!t,
       onOpenChange: (r) => {
@@ -3400,13 +3382,13 @@ const Os = (t) => Ke({
   url: `${tt("messenger", "v1")}/conversations/${t}/typing`,
   method: "POST",
   data: { user_id: r, is_typing: n }
-}), Rn = async (t) => {
+}), Pn = async (t) => {
   const r = await Ke({
     url: `${tt("messenger", "v1")}/conversations/${t}/close`,
     method: "POST"
   });
   return wt(t), r;
-}, jn = Pt(null);
+}, Rn = Pt(null);
 let Lt = null;
 const Sr = /* @__PURE__ */ new Set(), Dt = {
   get: () => Lt,
@@ -3421,11 +3403,11 @@ function Xs({
   value: t,
   children: r
 }) {
-  return /* @__PURE__ */ e(jn.Provider, { value: t, children: r });
+  return /* @__PURE__ */ e(Rn.Provider, { value: t, children: r });
 }
 function Ys() {
   var n;
-  const t = Rt(jn), r = gn(
+  const t = Rt(Rn), r = gn(
     Dt.subscribe,
     Dt.get,
     () => null
@@ -3435,7 +3417,7 @@ function Ys() {
     isClosed: !!((n = r.attributes) != null && n.closed_at),
     isClosing: !1,
     handleCloseConversation: async () => {
-      await Rn(r.id), typeof window < "u" && window.dispatchEvent(
+      await Pn(r.id), typeof window < "u" && window.dispatchEvent(
         new CustomEvent("messenger:conversation-closed", {
           detail: {
             conversationId: String(r.id),
@@ -3899,7 +3881,7 @@ const ti = {
     weekStartsOn: 1,
     firstWeekContainsDate: 1
   }
-}, Ti = ({
+}, Mi = ({
   conversationId: t,
   sender: r,
   body: n,
@@ -3947,12 +3929,12 @@ const ti = {
     local_status: "sending"
   };
 };
-function Mi(t) {
+function Ti(t) {
   return t.slice(0, 10);
 }
 function cn(t, r) {
   if (r.attributes.sender_id == null) return t;
-  const n = Mi(r.attributes.created_at || ""), a = t[0];
+  const n = Ti(r.attributes.created_at || ""), a = t[0];
   return a && a.date === n ? a.messages.some((s) => s.id === r.id) ? t : [{ ...a, messages: [r, ...a.messages] }, ...t.slice(1)] : [{ date: n, messages: [r] }, ...t];
 }
 function Di(t, r) {
@@ -4135,7 +4117,7 @@ function Bi(t, r) {
     return l;
 }
 const Fi = ({ params: t, enabled: r = !0 }) => {
-  var U, T;
+  var U, M;
   const n = r && !!(t != null && t.conversation), [a, s] = k([]), [l, o] = k([]), [d, u] = k(n), [m, c] = k(n), [h, f] = k(!1), [p, x] = k({}), w = W(t);
   w.current = t;
   const g = W(!1), v = t == null ? void 0 : t.conversation, b = a[a.length - 1], y = Bi(b, l), S = !!y, $ = Y(async () => {
@@ -4143,15 +4125,15 @@ const Fi = ({ params: t, enabled: r = !0 }) => {
     if ((B = w.current) != null && B.conversation) {
       u(!0), c(!0), g.current = !0, x({});
       try {
-        const D = await _r({
+        const T = await _r({
           ...w.current,
           page: {
             ...(A = w.current) == null ? void 0 : A.page
           }
         });
-        s([D]), o([]);
-      } catch (D) {
-        x(((P = D == null ? void 0 : D.response) == null ? void 0 : P.data) ?? (D == null ? void 0 : D.data) ?? {});
+        s([T]), o([]);
+      } catch (T) {
+        x(((P = T == null ? void 0 : T.response) == null ? void 0 : P.data) ?? (T == null ? void 0 : T.data) ?? {});
       } finally {
         u(!1), c(!1), g.current = !1;
       }
@@ -4161,7 +4143,7 @@ const Fi = ({ params: t, enabled: r = !0 }) => {
     if (!(!S || !y || g.current || !((B = w.current) != null && B.conversation))) {
       f(!0), c(!0), g.current = !0;
       try {
-        const D = await _r({
+        const T = await _r({
           ...w.current,
           cursor: y,
           page: {
@@ -4169,9 +4151,9 @@ const Fi = ({ params: t, enabled: r = !0 }) => {
             cursor: y
           }
         });
-        s((j) => [...j, D]), o((j) => [...j, y]);
-      } catch (D) {
-        x(((P = D == null ? void 0 : D.response) == null ? void 0 : P.data) ?? (D == null ? void 0 : D.data) ?? {});
+        s((j) => [...j, T]), o((j) => [...j, y]);
+      } catch (T) {
+        x(((P = T == null ? void 0 : T.response) == null ? void 0 : P.data) ?? (T == null ? void 0 : T.data) ?? {});
       } finally {
         f(!1), c(!1), g.current = !1;
       }
@@ -4187,7 +4169,7 @@ const Fi = ({ params: t, enabled: r = !0 }) => {
             }
           }
         ];
-      const P = A[0], D = ((q = P.data) == null ? void 0 : q.data) ?? [], j = cn(D, B);
+      const P = A[0], T = ((q = P.data) == null ? void 0 : q.data) ?? [], j = cn(T, B);
       return [
         {
           ...P,
@@ -4210,15 +4192,15 @@ const Fi = ({ params: t, enabled: r = !0 }) => {
       var P;
       u(!0), c(!0), g.current = !0, x({});
       try {
-        const D = await _r({
+        const T = await _r({
           ...t,
           page: {
             ...t == null ? void 0 : t.page
           }
         });
-        B && (s([D]), o([]));
-      } catch (D) {
-        B && x(((P = D == null ? void 0 : D.response) == null ? void 0 : P.data) ?? (D == null ? void 0 : D.data) ?? {});
+        B && (s([T]), o([]));
+      } catch (T) {
+        B && x(((P = T == null ? void 0 : T.response) == null ? void 0 : P.data) ?? (T == null ? void 0 : T.data) ?? {});
       } finally {
         B && (u(!1), c(!1), g.current = !1);
       }
@@ -4227,8 +4209,8 @@ const Fi = ({ params: t, enabled: r = !0 }) => {
     };
   }, [v, n]), {
     data: Ge(() => !a || a.length === 0 ? [] : a.reduce((B, A) => {
-      var D;
-      const P = ((D = A == null ? void 0 : A.data) == null ? void 0 : D.data) ?? [];
+      var T;
+      const P = ((T = A == null ? void 0 : A.data) == null ? void 0 : T.data) ?? [];
       return Di(B, P);
     }, []), [a]),
     rawPages: a,
@@ -4241,7 +4223,7 @@ const Fi = ({ params: t, enabled: r = !0 }) => {
     errors: p,
     refetch: $,
     prependIncomingMessage: I,
-    meta: (T = (U = a[0]) == null ? void 0 : U.data) == null ? void 0 : T.meta
+    meta: (M = (U = a[0]) == null ? void 0 : U.data) == null ? void 0 : M.meta
   };
 }, $i = () => pt(
   ({ conversationId: t, body: r, sender_id: n }) => ji(t, { body: r, sender_id: n }).then(
@@ -4251,7 +4233,7 @@ const Fi = ({ params: t, enabled: r = !0 }) => {
   ({ conversationId: t, file: r, sender_id: n, caption: a }) => Li(t, { file: r, sender_id: n, caption: a }).then(
     (s) => s.data.data
   )
-), Ln = () => {
+), jn = () => {
   const t = Y(async (r) => (await Ks(r)).data.data, []);
   return pt(
     t
@@ -4261,7 +4243,7 @@ const Fi = ({ params: t, enabled: r = !0 }) => {
   })
 ), Wi = () => {
   const t = Y(async (r) => {
-    const n = await Rn(r);
+    const n = await Pn(r);
     wt(r);
     const a = (/* @__PURE__ */ new Date()).toISOString();
     return typeof window < "u" && window.dispatchEvent(
@@ -4350,7 +4332,7 @@ function Gi(t) {
   };
 }
 let It = null, un = null;
-function Bn(t) {
+function Ln(t) {
   if (typeof window > "u")
     return null;
   const r = JSON.stringify(t);
@@ -4367,18 +4349,18 @@ function Bn(t) {
     }
   ), un = r), It;
 }
-function Fn(t, r, n, a) {
+function Bn(t, r, n, a) {
   if (typeof window > "u")
     return () => {
     };
-  const s = Bn(t);
+  const s = Ln(t);
   if (!s) return () => {
   };
   const l = s.subscribe(`conversation.${r}`);
   if (l.bind("MessageSent", (o) => {
     var c;
     const d = Gi(o), u = (c = d.attributes.metadata) == null ? void 0 : c.session_uuid, m = d.attributes.conversation_id || r;
-    u && m && Mt(m, String(u)), n(d);
+    u && m && Tt(m, String(u)), n(d);
   }), a) {
     const o = (d) => a(d);
     l.bind("UserTyping", o), l.bind("client-UserTyping", o);
@@ -4387,11 +4369,11 @@ function Fn(t, r, n, a) {
     l.unbind_all(), s.unsubscribe(`conversation.${r}`);
   };
 }
-function $n(t, r, n, a) {
+function Fn(t, r, n, a) {
   if (typeof window > "u")
     return () => {
     };
-  const s = Bn(t);
+  const s = Ln(t);
   if (!s) return () => {
   };
   const l = s.subscribe(`user.${r}`);
@@ -4409,12 +4391,12 @@ function $n(t, r, n, a) {
 }
 let mn = 0;
 const Ki = 1e3;
-let Tt = null;
+let Mt = null;
 function Ji() {
   if (typeof window > "u") return null;
   try {
     const t = window.AudioContext || window.webkitAudioContext;
-    return t ? ((!Tt || Tt.state === "closed") && (Tt = new t()), Tt.state === "suspended" && Tt.resume(), Tt) : null;
+    return t ? ((!Mt || Mt.state === "closed") && (Mt = new t()), Mt.state === "suspended" && Mt.resume(), Mt) : null;
   } catch {
     return null;
   }
@@ -4510,7 +4492,7 @@ const Qi = (t, r) => {
   } = Fi({
     params: l,
     enabled: !!t.id
-  }), { mutateAsync: p, isLoading: x } = $i(), { mutateAsync: w, isLoading: g } = Ui(), { mutateAsync: v } = Ln(), { mutate: b } = Hi(), { mutateAsync: y, isLoading: S } = Wi(), [$, z] = k(""), [I, J] = k(null), U = !!t.attributes.closed_at, [T, B] = k([]), [A, P] = k(!1), [D, j] = k(!0), [q, Z] = k(0), [X, de] = k("Hoy"), [N, C] = k(null), V = W(null), E = W(!1), H = W(!1), F = W(!0), ce = W(0), xe = W(0), te = W(!1), we = W(m), pe = W(t.id), ue = W(o), Ve = W([]), Le = W(null), Ce = W(null), Me = W(null), We = W(null), Re = W(null), Ue = W(null), Xe = W(!1), bt = W(b), st = Et(t, s), ut = Jr(t, s) || Ot(st), it = jt(t, s);
+  }), { mutateAsync: p, isLoading: x } = $i(), { mutateAsync: w, isLoading: g } = Ui(), { mutateAsync: v } = jn(), { mutate: b } = Hi(), { mutateAsync: y, isLoading: S } = Wi(), [$, z] = k(""), [I, J] = k(null), U = !!t.attributes.closed_at, [M, B] = k([]), [A, P] = k(!1), [T, j] = k(!0), [q, Z] = k(0), [X, de] = k("Hoy"), [N, C] = k(null), V = W(null), E = W(!1), H = W(!1), F = W(!0), ce = W(0), xe = W(0), te = W(!1), we = W(m), pe = W(t.id), ue = W(o), Ve = W([]), Le = W(null), Ce = W(null), Te = W(null), We = W(null), Re = W(null), Ue = W(null), Xe = W(!1), bt = W(b), st = Et(t, s), ut = Jr(t, s) || Ot(st), it = jt(t, s);
   ue.current = o;
   const R = Y(
     (L) => {
@@ -4557,19 +4539,19 @@ const Qi = (t, r) => {
   }, []);
   re(() => {
     var L;
-    pe.current !== t.id && (pe.current = t.id, (L = Me.current) == null || L.abort(), Me.current = null, Le.current = null, Ce.current = null, E.current = !1, H.current = !1, F.current = !0, ce.current = 0, xe.current = 0, R([]), P(!1), j(!0), Z(0), de("Hoy"));
+    pe.current !== t.id && (pe.current = t.id, (L = Te.current) == null || L.abort(), Te.current = null, Le.current = null, Ce.current = null, E.current = !1, H.current = !1, F.current = !0, ce.current = 0, xe.current = 0, R([]), P(!1), j(!0), Z(0), de("Hoy"));
   }, [t.id, R]), re(() => {
     if (E.current || h || o.length === 0) return;
     const L = V.current;
     L && (L.scrollTop = L.scrollHeight, E.current = !0, j(!0), he());
-  }, [t.id, h, o.length, he]), oa(() => {
+  }, [t.id, h, o.length, he]), la(() => {
     const L = V.current;
     if (L && ce.current > 0) {
       const Se = L.scrollHeight - ce.current;
       Se > 0 && (L.scrollTop = xe.current + Se), ce.current = 0, xe.current = 0;
     }
   }, [o]), re(() => {
-    if (T.length > 0) {
+    if (M.length > 0) {
       const L = V.current;
       if (L) {
         H.current = !0, L.scrollTo({
@@ -4582,7 +4564,7 @@ const Qi = (t, r) => {
         return () => clearTimeout(Ne);
       }
     }
-  }, [T.length]), re(() => {
+  }, [M.length]), re(() => {
     const L = V.current;
     if (!L) return;
     const Ne = () => {
@@ -4611,7 +4593,7 @@ const Qi = (t, r) => {
   }, [t.id, s, v]);
   re(() => () => {
     var L;
-    (L = Me.current) == null || L.abort(), Me.current = null, We.current && (clearTimeout(We.current), We.current = null), Re.current && (clearTimeout(Re.current), Re.current = null), Ue.current && (clearTimeout(Ue.current), Ue.current = null), C(null);
+    (L = Te.current) == null || L.abort(), Te.current = null, We.current && (clearTimeout(We.current), We.current = null), Re.current && (clearTimeout(Re.current), Re.current = null), Ue.current && (clearTimeout(Ue.current), Ue.current = null), C(null);
   }, [t.id]);
   const ee = Y(
     (L) => {
@@ -4712,7 +4694,7 @@ const Qi = (t, r) => {
             for (let Pe = Ae.messages.length - 1; Pe >= 0; Pe--) {
               const G = (Se = (Ne = (L = Ae.messages[Pe]) == null ? void 0 : L.attributes) == null ? void 0 : Ne.metadata) == null ? void 0 : Se.session_uuid;
               if (G) {
-                Mt(t.id, String(G));
+                Tt(t.id, String(G));
                 return;
               }
             }
@@ -4720,7 +4702,7 @@ const Qi = (t, r) => {
     }
   }, [t.id, U, o]), re(() => {
     if (!t.id) return;
-    const L = Fn(
+    const L = Bn(
       n.reverb,
       Number(t.id),
       ee,
@@ -4740,7 +4722,7 @@ const Qi = (t, r) => {
     if (U) return;
     const Ne = (typeof L == "string" ? L : $).trim();
     if (!Ne && !I || !a) return;
-    const Se = typeof L == "string" ? null : I, _e = Ti({
+    const Se = typeof L == "string" ? null : I, _e = Mi({
       conversationId: t.id,
       sender: a,
       body: Ne,
@@ -4748,7 +4730,7 @@ const Qi = (t, r) => {
     }), Ae = _e.id;
     if (typeof L != "string" && z(""), Ue.current && (clearTimeout(Ue.current), Ue.current = null), Ie(!1), ut && !Se && Ne) {
       const G = Yi(t.id, ue.current);
-      Mt(t.id, G);
+      Tt(t.id, G);
       const ie = Xi(ue.current, s), ne = st || {
         id: "1",
         type: "user",
@@ -4779,9 +4761,9 @@ const Qi = (t, r) => {
         },
         isStreaming: !0
       };
-      Le.current = null, Ce.current = null, (Pe = Me.current) == null || Pe.abort();
+      Le.current = null, Ce.current = null, (Pe = Te.current) == null || Pe.abort();
       const He = new AbortController();
-      Me.current = He;
+      Te.current = He;
       let K = { session_uuid: G }, qe = "";
       R((ke) => [
         ...ke,
@@ -4799,7 +4781,7 @@ const Qi = (t, r) => {
           },
           {
             onMeta: (ke) => {
-              ke.session_uuid && Mt(t.id, ke.session_uuid), K = {
+              ke.session_uuid && Tt(t.id, ke.session_uuid), K = {
                 ...K,
                 session_uuid: ke.session_uuid ?? K.session_uuid,
                 state: ke.state ?? K.state,
@@ -4836,7 +4818,7 @@ const Qi = (t, r) => {
               });
             },
             onDone: (ke) => {
-              ke.session_uuid && Mt(t.id, ke.session_uuid);
+              ke.session_uuid && Tt(t.id, ke.session_uuid);
               const Oe = ke.reply || ke.message || qe;
               K = {
                 ...K,
@@ -4883,7 +4865,7 @@ const Qi = (t, r) => {
               );
             },
             onError: (ke) => {
-              Te.error(ke.message || "Error al obtener respuesta del asistente"), R(
+              Me.error(ke.message || "Error al obtener respuesta del asistente"), R(
                 (Oe) => Oe.map((ze) => ze.id === Ae ? { ...ze, local_status: "error" } : ze.id === fe ? { ...ze, isStreaming: !1 } : ze).filter((ze) => !(ze.id === fe && !(ze.attributes.body || "").trim()))
               );
             }
@@ -4892,7 +4874,7 @@ const Qi = (t, r) => {
         );
       } catch {
       } finally {
-        Me.current === He && (Me.current = null), P(!1);
+        Te.current === He && (Te.current = null), P(!1);
       }
       return;
     }
@@ -4918,15 +4900,15 @@ const Qi = (t, r) => {
   }, xt = Y(async () => {
     var L, Ne, Se;
     try {
-      await y(t.id), Te.success("Conversación cerrada exitosamente"), (L = r == null ? void 0 : r.onCloseSuccess) == null || L.call(r);
+      await y(t.id), Me.success("Conversación cerrada exitosamente"), (L = r == null ? void 0 : r.onCloseSuccess) == null || L.call(r);
     } catch (_e) {
       const Ae = ((Se = (Ne = _e == null ? void 0 : _e.response) == null ? void 0 : Ne.data) == null ? void 0 : Se.message) || (_e == null ? void 0 : _e.message) || "Error al cerrar la conversación";
-      Te.error(Ae);
+      Me.error(Ae);
     }
   }, [y, t.id, r]);
   return {
     messages: o,
-    optimisticMessages: T,
+    optimisticMessages: M,
     scrollRef: V,
     conversationName: it,
     inputText: $,
@@ -4939,7 +4921,7 @@ const Qi = (t, r) => {
     isFetchingNextPage: c,
     hasNextPage: m,
     isLoading: h,
-    isNearBottom: D,
+    isNearBottom: T,
     newMessagesCount: q,
     typingUser: N,
     visibleDate: X,
@@ -4954,7 +4936,7 @@ const Qi = (t, r) => {
     refetchMessages: d
   };
 };
-function Un(t) {
+function $n(t) {
   var a, s;
   if (!(t != null && t.conversation_id)) return null;
   const r = String(t.conversation_id), n = t.technician ? [
@@ -4992,7 +4974,7 @@ const Zi = () => {
     var s;
     const n = await Ds(r), a = ((s = n.data) == null ? void 0 : s.data) ?? n.data;
     if (typeof window < "u" && (a != null && a.conversation_id)) {
-      const l = Un(a);
+      const l = $n(a);
       window.dispatchEvent(
         new CustomEvent("messenger:conversation-created", {
           detail: {
@@ -5026,7 +5008,7 @@ const Zi = () => {
       const $ = await Rs(t), z = ((v = $.data) == null ? void 0 : v.data) ?? $.data;
       if (d(z), h(null), (b = p.current) == null || b.call(p, z), ((z == null ? void 0 : z.status) === "escalated_live" || (z == null ? void 0 : z.mode) === "live_chat" || !!(z != null && z.conversation_id)) && !f.current) {
         if (f.current = !0, typeof window < "u" && (z != null && z.conversation_id)) {
-          const J = Un(z);
+          const J = $n(z);
           window.dispatchEvent(
             new CustomEvent("messenger:conversation-created", {
               detail: {
@@ -5115,7 +5097,7 @@ function nl({
   return r && s ? /* @__PURE__ */ i(
     "div",
     {
-      className: M(
+      className: D(
         "inline-flex h-8 items-center gap-1.5 rounded-lg border-none dark:border-neutral-700/80 bg-neutral-100/60 dark:bg-neutral-800/60 px-2.5 sm:px-3 text-xs font-medium text-neutral-500 dark:text-neutral-400 select-none ",
         l
       ),
@@ -5133,7 +5115,7 @@ function nl({
         onClick: () => u(!0),
         title: "Cerrar y marcar conversación como resuelta",
         "aria-label": "Cerrar conversación",
-        className: M(
+        className: D(
           "group inline-flex h-8 items-center gap-1.5 rounded-lg border-none dark:border-neutral-700/80 bg-white dark:bg-neutral-800/90 px-2.5 sm:px-3 text-xs font-semibold text-neutral-700 dark:text-neutral-200 transition-all hover:border-emerald-300 dark:hover:border-emerald-700/70 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 hover:text-emerald-700 dark:hover:text-emerald-300 active:scale-[0.98] cursor-pointer disabled:pointer-events-none disabled:opacity-50",
           l
         ),
@@ -5201,7 +5183,7 @@ function al({
           onClick: o,
           title: "Volver a la lista de chats",
           "aria-label": "Volver a la lista de chats",
-          className: M(
+          className: D(
             "size-8 p-0 shrink-0 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 cursor-pointer",
             d ? "flex" : "flex md:hidden"
           ),
@@ -5258,7 +5240,7 @@ function al({
           "aria-label": "Llamar al Asistente de Voz",
           className: "group inline-flex h-8 items-center gap-1.5 rounded-lg border-none dark:border-neutral-700/80 bg-white dark:bg-neutral-800/90 px-2.5 sm:px-3 text-xs font-semibold text-neutral-700 dark:text-neutral-200 transition-all hover:border-emerald-300 dark:hover:border-emerald-700/70 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 hover:text-emerald-700 dark:hover:text-emerald-300 active:scale-[0.98] cursor-pointer",
           children: [
-            /* @__PURE__ */ e(ya, { className: "size-3.5 text-emerald-600 dark:text-emerald-400 transition-transform duration-200 group-hover:scale-110" }),
+            /* @__PURE__ */ e(wa, { className: "size-3.5 text-emerald-600 dark:text-emerald-400 transition-transform duration-200 group-hover:scale-110" }),
             /* @__PURE__ */ e("span", { className: "tracking-tight", children: "Llamar" })
           ]
         }
@@ -5279,11 +5261,11 @@ function al({
           variant: "outline",
           size: "icon",
           onClick: l,
-          className: M(
+          className: D(
             "size-8 p-0",
             s ? "bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800" : ""
           ),
-          children: /* @__PURE__ */ e(Na, { className: "size-4" })
+          children: /* @__PURE__ */ e(ya, { className: "size-4" })
         }
       )
     ] })
@@ -5317,7 +5299,7 @@ function il({
   return /* @__PURE__ */ i(
     "div",
     {
-      className: M(
+      className: D(
         "my-2 overflow-hidden rounded-xl border text-xs",
         n ? "border-blue-400/40 bg-slate-950/90 text-slate-100" : "border-neutral-200 dark:border-neutral-700/80 bg-slate-900 dark:bg-slate-950 text-slate-100"
       ),
@@ -5335,7 +5317,7 @@ function il({
                 /* @__PURE__ */ e(Ur, { className: "size-3 text-emerald-400" }),
                 /* @__PURE__ */ e("span", { className: "text-emerald-400", children: "Copiado" })
               ] }) : /* @__PURE__ */ i(Fe, { children: [
-                /* @__PURE__ */ e(ka, { className: "size-3" }),
+                /* @__PURE__ */ e(Na, { className: "size-3" }),
                 /* @__PURE__ */ e("span", { children: "Copiar" })
               ] })
             }
@@ -5588,7 +5570,7 @@ function ft(t, r, n = "inline") {
     const l = `${n}-${s}`;
     switch (a.type) {
       case "text":
-        return /* @__PURE__ */ e(la.Fragment, { children: a.value }, l);
+        return /* @__PURE__ */ e(ia.Fragment, { children: a.value }, l);
       case "br":
         return /* @__PURE__ */ e("br", {}, l);
       case "bold":
@@ -5603,7 +5585,7 @@ function ft(t, r, n = "inline") {
         return /* @__PURE__ */ e(
           "code",
           {
-            className: M(
+            className: D(
               "inline-block rounded-md px-1.5 py-0.5 font-mono text-[11.5px]",
               r ? "bg-blue-700/80 text-blue-100 border border-blue-400/40" : "bg-slate-900 dark:bg-slate-950 text-emerald-300 dark:text-emerald-400 border border-slate-700/50"
             ),
@@ -5619,13 +5601,13 @@ function ft(t, r, n = "inline") {
             href: o,
             target: "_blank",
             rel: "noopener noreferrer",
-            className: M(
+            className: D(
               "inline-flex items-center gap-0.5 font-semibold underline underline-offset-2 transition-opacity hover:opacity-85 break-all",
               r ? "text-white decoration-blue-200" : "text-blue-600 dark:text-blue-400 decoration-blue-400/60"
             ),
             children: [
               /* @__PURE__ */ e("span", { children: a.label }),
-              /* @__PURE__ */ e(Cn, { className: "size-3 shrink-0 inline" })
+              /* @__PURE__ */ e(kn, { className: "size-3 shrink-0 inline" })
             ]
           },
           l
@@ -5663,7 +5645,7 @@ function ol(t, r) {
         return /* @__PURE__ */ e(
           "blockquote",
           {
-            className: M(
+            className: D(
               "my-1.5 border-l-2 pl-3 italic",
               r ? "border-blue-200 text-blue-50" : "border-violet-400 dark:border-violet-500 text-neutral-600 dark:text-neutral-300"
             ),
@@ -5679,7 +5661,7 @@ function ol(t, r) {
         return /* @__PURE__ */ e(
           "div",
           {
-            className: M(
+            className: D(
               "my-2 overflow-x-auto rounded-xl border",
               r ? "border-blue-400/40 bg-blue-700/40" : "border-neutral-200 dark:border-neutral-700/80 bg-white/80 dark:bg-neutral-900/60"
             ),
@@ -5687,7 +5669,7 @@ function ol(t, r) {
               n.headers.length > 0 && /* @__PURE__ */ e(
                 "thead",
                 {
-                  className: M(
+                  className: D(
                     "border-b font-semibold",
                     r ? "border-blue-400/40 bg-blue-800/50 text-white" : "border-neutral-200 dark:border-neutral-700/80 bg-neutral-100/80 dark:bg-neutral-800/80 text-neutral-800 dark:text-neutral-100"
                   ),
@@ -5697,7 +5679,7 @@ function ol(t, r) {
               /* @__PURE__ */ e("tbody", { className: "divide-y divide-neutral-200/60 dark:divide-neutral-800/60", children: n.rows.map((l, o) => /* @__PURE__ */ e(
                 "tr",
                 {
-                  className: M(
+                  className: D(
                     "border-b last:border-b-0",
                     r ? "border-blue-400/30 hover:bg-blue-700/30" : "border-neutral-200/60 dark:border-neutral-800/60 hover:bg-neutral-50/80 dark:hover:bg-neutral-800/40"
                   ),
@@ -5713,7 +5695,7 @@ function ol(t, r) {
         return /* @__PURE__ */ e(
           "hr",
           {
-            className: M(
+            className: D(
               "my-2 border-t",
               r ? "border-blue-400/40" : "border-neutral-200 dark:border-neutral-700"
             )
@@ -5732,7 +5714,7 @@ function dr({
   className: n
 }) {
   const a = ll(t);
-  return /* @__PURE__ */ e("div", { className: M("space-y-1 whitespace-pre-wrap break-words leading-relaxed", n), children: ol(a, r) });
+  return /* @__PURE__ */ e("div", { className: D("space-y-1 whitespace-pre-wrap break-words leading-relaxed", n), children: ol(a, r) });
 }
 function cl({ article: t }) {
   const r = t.url ? Yr(t.url) : null;
@@ -5750,7 +5732,7 @@ function cl({ article: t }) {
             className: "inline-flex items-center gap-1 text-[10px] font-semibold text-indigo-700 dark:text-indigo-300 hover:underline shrink-0",
             children: [
               /* @__PURE__ */ e("span", { children: "Abrir" }),
-              /* @__PURE__ */ e(Cn, { className: "size-2.5", "aria-hidden": "true" })
+              /* @__PURE__ */ e(kn, { className: "size-2.5", "aria-hidden": "true" })
             ]
           }
         )
@@ -5773,7 +5755,7 @@ function dl({
       onClick: () => {
         r || n == null || n(a);
       },
-      className: M(
+      className: D(
         "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold shadow-2xs transition-all",
         r ? "border-neutral-200 dark:border-neutral-700/50 bg-neutral-100/80 dark:bg-neutral-800/50 text-neutral-400 dark:text-neutral-500 cursor-not-allowed opacity-60" : "border-violet-200 dark:border-violet-700/60 bg-white/95 dark:bg-neutral-800/90 hover:bg-violet-600 hover:text-white dark:hover:bg-violet-600 dark:hover:text-white hover:border-violet-600 dark:hover:border-violet-600 text-violet-700 dark:text-violet-300 active:scale-95 cursor-pointer"
       ),
@@ -5801,12 +5783,12 @@ function pn({
   disableActions: o = !1,
   onActionClick: d
 }) {
-  var g, v, b, y, S, $, z, I, J, U, T, B, A, P;
-  const u = !!l || Number((b = (v = (g = t.relationships) == null ? void 0 : g.sender) == null ? void 0 : v.attributes) == null ? void 0 : b.user_auth_id) === 0, m = ((S = (y = t.attributes) == null ? void 0 : y.metadata) == null ? void 0 : S.action_buttons) ?? [], c = (z = ($ = t.attributes) == null ? void 0 : $.metadata) == null ? void 0 : z.article, h = !!t.isStreaming, f = qt(((U = (J = (I = t.relationships) == null ? void 0 : I.sender) == null ? void 0 : J.attributes) == null ? void 0 : U.name) || a), p = ((A = (B = (T = t.relationships) == null ? void 0 : T.sender) == null ? void 0 : B.attributes) == null ? void 0 : A.avatar_url) || void 0, x = ul(t.attributes.created_at), w = ((P = t.relationships) == null ? void 0 : P.attachments) ?? [];
+  var g, v, b, y, S, $, z, I, J, U, M, B, A, P;
+  const u = !!l || Number((b = (v = (g = t.relationships) == null ? void 0 : g.sender) == null ? void 0 : v.attributes) == null ? void 0 : b.user_auth_id) === 0, m = ((S = (y = t.attributes) == null ? void 0 : y.metadata) == null ? void 0 : S.action_buttons) ?? [], c = (z = ($ = t.attributes) == null ? void 0 : $.metadata) == null ? void 0 : z.article, h = !!t.isStreaming, f = qt(((U = (J = (I = t.relationships) == null ? void 0 : I.sender) == null ? void 0 : J.attributes) == null ? void 0 : U.name) || a), p = ((A = (B = (M = t.relationships) == null ? void 0 : M.sender) == null ? void 0 : B.attributes) == null ? void 0 : A.avatar_url) || void 0, x = ul(t.attributes.created_at), w = ((P = t.relationships) == null ? void 0 : P.attachments) ?? [];
   return /* @__PURE__ */ i(
     "div",
     {
-      className: M(
+      className: D(
         "flex items-start gap-2 sm:gap-2.5 max-w-[90%] sm:max-w-[75%] min-w-0",
         r && "ml-auto flex-row-reverse"
       ),
@@ -5830,12 +5812,12 @@ function pn({
             className: "mt-0.5 shrink-0"
           }
         ),
-        /* @__PURE__ */ i("div", { className: M("flex min-w-0 flex-col gap-1", r && "items-end"), children: [
+        /* @__PURE__ */ i("div", { className: D("flex min-w-0 flex-col gap-1", r && "items-end"), children: [
           /* @__PURE__ */ i("div", { className: "flex items-center gap-1.5 min-w-0", children: [
             /* @__PURE__ */ e(
               "span",
               {
-                className: M(
+                className: D(
                   "text-xs font-semibold truncate",
                   u && !r ? "text-violet-700 dark:text-violet-300 font-bold" : "text-neutral-800 dark:text-neutral-200"
                 ),
@@ -5850,45 +5832,45 @@ function pn({
           /* @__PURE__ */ i(
             "div",
             {
-              className: M(
+              className: D(
                 "rounded-2xl px-3.5 py-2.5 shadow-xs text-xs sm:text-sm leading-relaxed break-words",
                 r ? "rounded-tr-xs bg-blue-600 text-white shadow-xs" : u ? "rounded-tl-xs bg-gradient-to-b from-violet-50/70 to-white dark:from-neutral-800/90 dark:to-neutral-900/90 text-neutral-900 dark:text-neutral-100 border border-violet-200/70 dark:border-violet-800/50 shadow-xs ring-1 ring-violet-500/10" : "rounded-tl-xs bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-200/80 dark:border-neutral-700/60 shadow-xs"
               ),
               children: [
                 u && !r && c && /* @__PURE__ */ e(cl, { article: c }),
-                w.map((D) => D.attributes.file_mime_type.startsWith("image/") ? /* @__PURE__ */ e(
+                w.map((T) => T.attributes.file_mime_type.startsWith("image/") ? /* @__PURE__ */ e(
                   "a",
                   {
-                    href: D.attributes.file_url,
+                    href: T.attributes.file_url,
                     target: "_blank",
                     rel: "noreferrer",
                     className: "mb-2 block overflow-hidden rounded-xl border border-black/10 dark:border-white/10",
                     children: /* @__PURE__ */ e(
                       "img",
                       {
-                        src: D.attributes.file_url,
-                        alt: D.attributes.file_name,
+                        src: T.attributes.file_url,
+                        alt: T.attributes.file_name,
                         className: "max-h-64 max-w-full object-contain rounded-xl",
                         loading: "lazy"
                       }
                     )
                   },
-                  D.id
+                  T.id
                 ) : /* @__PURE__ */ i(
                   "a",
                   {
-                    href: D.attributes.file_url,
+                    href: T.attributes.file_url,
                     target: "_blank",
                     rel: "noreferrer",
-                    download: D.attributes.file_name,
+                    download: T.attributes.file_name,
                     className: "mb-2 flex items-center gap-2 rounded-lg border border-current/20 px-2.5 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors",
                     children: [
-                      /* @__PURE__ */ e(Ca, { className: "size-4 shrink-0" }),
-                      /* @__PURE__ */ e("span", { className: "min-w-0 flex-1 truncate font-medium", children: D.attributes.file_name }),
-                      /* @__PURE__ */ e(Sa, { className: "size-3.5 shrink-0" })
+                      /* @__PURE__ */ e(ka, { className: "size-4 shrink-0" }),
+                      /* @__PURE__ */ e("span", { className: "min-w-0 flex-1 truncate font-medium", children: T.attributes.file_name }),
+                      /* @__PURE__ */ e(Ca, { className: "size-3.5 shrink-0" })
                     ]
                   },
-                  D.id
+                  T.id
                 )),
                 h && !t.attributes.body && w.length === 0 ? /* @__PURE__ */ i("div", { className: "flex items-center gap-1 text-neutral-500 dark:text-neutral-400", children: [
                   /* @__PURE__ */ e("span", { children: "Escribiendo" }),
@@ -5901,7 +5883,7 @@ function pn({
                     }
                   )
                 ] }) : /* @__PURE__ */ i(Fe, { children: [
-                  t.attributes.body && w.length === 0 && /* @__PURE__ */ i("div", { className: M(h && "[&>div]:inline [&>div>div:last-child]:inline"), children: [
+                  t.attributes.body && w.length === 0 && /* @__PURE__ */ i("div", { className: D(h && "[&>div]:inline [&>div>div:last-child]:inline"), children: [
                     /* @__PURE__ */ e(
                       dr,
                       {
@@ -5952,7 +5934,7 @@ function pn({
                       "aria-label": "Pendiente de envío"
                     }
                   ),
-                  r && t.local_status === "sent" && /* @__PURE__ */ e(za, { className: "size-3 text-blue-200", "aria-label": "Enviado" }),
+                  r && t.local_status === "sent" && /* @__PURE__ */ e(Sa, { className: "size-3 text-blue-200", "aria-label": "Enviado" }),
                   r && t.local_status === "error" && /* @__PURE__ */ e("span", { className: "text-red-200 font-medium", children: "No enviado" })
                 ] })
               ]
@@ -5978,14 +5960,14 @@ function ml({
   onScrollToBottom: h,
   onActionClick: f
 }) {
-  var J, U, T, B;
+  var J, U, M, B;
   const { currentUserId: p } = at(), x = Yt(t), w = jt(t, p), g = Et(t, p), v = Jr(t, p) || Ot(g), b = !!t.attributes.closed_at, y = new Set(
     r.flatMap((A) => A.messages.map((P) => P.id))
   ), S = n.filter(
     (A) => !y.has(A.id)
   ), $ = r.some(
     (A) => er(A.date) === "Hoy"
-  ), z = S.length > 0 ? (J = S[S.length - 1]) == null ? void 0 : J.id : (B = (T = (U = r[0]) == null ? void 0 : U.messages) == null ? void 0 : T[0]) == null ? void 0 : B.id, I = m.toLowerCase() === "hoy" || m.toLowerCase() === "today" || er(m) === "Hoy";
+  ), z = S.length > 0 ? (J = S[S.length - 1]) == null ? void 0 : J.id : (B = (M = (U = r[0]) == null ? void 0 : U.messages) == null ? void 0 : M[0]) == null ? void 0 : B.id, I = m.toLowerCase() === "hoy" || m.toLowerCase() === "today" || er(m) === "Hoy";
   return /* @__PURE__ */ e("div", { className: "flex-1 min-h-0 relative w-full overflow-hidden", children: /* @__PURE__ */ e(Jt, { ref: a, className: "relative z-10 h-full w-full", children: /* @__PURE__ */ i("div", { className: "space-y-4 p-3 sm:p-4 text-sm w-full min-w-0", children: [
     s && /* @__PURE__ */ i("div", { className: "flex items-center justify-center py-2 gap-2 text-xs text-neutral-500 animate-in fade-in duration-200", children: [
       /* @__PURE__ */ e(Je, { className: "size-3.5 animate-spin text-blue-600" }),
@@ -6020,7 +6002,7 @@ function ml({
           /* @__PURE__ */ e("div", { className: "flex items-center justify-center py-1", children: /* @__PURE__ */ e("span", { className: "rounded-full bg-neutral-100 dark:bg-neutral-800 px-3 py-1 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 shadow-xs", children: er(A.date) }) }),
           [...A.messages].reverse().map((P) => {
             var q, Z;
-            const D = String((Z = (q = P == null ? void 0 : P.relationships) == null ? void 0 : q.sender) == null ? void 0 : Z.id) === String(p), j = P.id === z;
+            const T = String((Z = (q = P == null ? void 0 : P.relationships) == null ? void 0 : q.sender) == null ? void 0 : Z.id) === String(p), j = P.id === z;
             return /* @__PURE__ */ e(
               "div",
               {
@@ -6029,8 +6011,8 @@ function ml({
                 children: /* @__PURE__ */ e(
                   pn,
                   {
-                    message: D ? { ...P, local_status: "sent" } : P,
-                    isOwnMessage: D,
+                    message: T ? { ...P, local_status: "sent" } : P,
+                    isOwnMessage: T,
                     isGroup: x,
                     conversationName: w,
                     conversationAvatarUrl: (g == null ? void 0 : g.attributes.avatar_url) || void 0,
@@ -6051,7 +6033,7 @@ function ml({
       !$ && /* @__PURE__ */ e("div", { className: "flex items-center justify-center", children: /* @__PURE__ */ e("span", { className: "rounded-full bg-neutral-100 dark:bg-neutral-800 px-3 py-0.5 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 shadow-xs", children: "Hoy" }) }),
       [...S].map((A) => {
         var j, q, Z, X;
-        const P = A.id === z, D = !A.id.startsWith("temp_bot_") && String(((q = (j = A == null ? void 0 : A.relationships) == null ? void 0 : j.sender) == null ? void 0 : q.id) ?? ((Z = A == null ? void 0 : A.attributes) == null ? void 0 : Z.sender_id)) === String(p);
+        const P = A.id === z, T = !A.id.startsWith("temp_bot_") && String(((q = (j = A == null ? void 0 : A.relationships) == null ? void 0 : j.sender) == null ? void 0 : q.id) ?? ((Z = A == null ? void 0 : A.attributes) == null ? void 0 : Z.sender_id)) === String(p);
         return /* @__PURE__ */ e(
           "div",
           {
@@ -6061,7 +6043,7 @@ function ml({
               pn,
               {
                 message: A,
-                isOwnMessage: D,
+                isOwnMessage: T,
                 isGroup: x,
                 conversationName: w,
                 conversationAvatarUrl: (g == null ? void 0 : g.attributes.avatar_url) || void 0,
@@ -6140,7 +6122,7 @@ function hl({
       /* @__PURE__ */ e(_t, { className: "size-3.5 text-neutral-400 dark:text-neutral-500 shrink-0" }),
       /* @__PURE__ */ e("span", { children: h || (m ? "Esta conversación ha sido finalizada y no admite nuevos mensajes." : "No se permite enviar mensajes en esta conversación.") })
     ] }) });
-  const T = (N, C, V = "texto") => {
+  const M = (N, C, V = "texto") => {
     const E = f.current;
     if (!E) return;
     const H = E.selectionStart ?? 0, F = E.selectionEnd ?? 0, ce = t;
@@ -6162,8 +6144,8 @@ function hl({
 `, E - 1) + 1, xe = F.indexOf(`
 `, H), te = xe === -1 ? F.length : xe, ue = F.substring(ce, te).split(`
 `).map((Le, Ce) => {
-      const Me = C ? `${Ce + 1}. ` : N;
-      return Le.startsWith(Me) ? Le.slice(Me.length) : `${Me}${Le}`;
+      const Te = C ? `${Ce + 1}. ` : N;
+      return Le.startsWith(Te) ? Le.slice(Te.length) : `${Te}${Le}`;
     }).join(`
 `), Ve = F.substring(0, ce) + ue + F.substring(te);
     r(Ve), requestAnimationFrame(() => {
@@ -6182,7 +6164,7 @@ ${H}
         N.focus(), N.setSelectionRange(C + 4, C + 4 + H.length);
       });
     } else
-      T("`", "`", "código");
+      M("`", "`", "código");
   }, P = () => {
     const N = f.current;
     if (N) {
@@ -6190,7 +6172,7 @@ ${H}
       E && z(E);
     }
     S("https://"), x(!0), b((C) => !C);
-  }, D = () => {
+  }, T = () => {
     const N = f.current, C = Yr(y);
     if (!C) return;
     const E = `[${($ || C).trim()}](${C})`;
@@ -6207,15 +6189,15 @@ ${H}
   }, j = (N) => {
     const C = N.ctrlKey || N.metaKey;
     if (C && N.key.toLowerCase() === "b") {
-      N.preventDefault(), T("**", "**", "negrita");
+      N.preventDefault(), M("**", "**", "negrita");
       return;
     }
     if (C && N.key.toLowerCase() === "i") {
-      N.preventDefault(), T("*", "*", "cursiva");
+      N.preventDefault(), M("*", "*", "cursiva");
       return;
     }
     if (C && N.key.toLowerCase() === "u") {
-      N.preventDefault(), T("<u>", "</u>", "subrayado");
+      N.preventDefault(), M("<u>", "</u>", "subrayado");
       return;
     }
     if (C && N.key.toLowerCase() === "k") {
@@ -6227,7 +6209,7 @@ ${H}
       return;
     }
     if (C && N.shiftKey && N.key.toLowerCase() === "x") {
-      N.preventDefault(), T("~~", "~~", "tachado");
+      N.preventDefault(), M("~~", "~~", "tachado");
       return;
     }
     N.key === "Enter" && !N.shiftKey && (N.preventDefault(), (t.trim() || s) && (b(!1), g(!1), n(), requestAnimationFrame(() => {
@@ -6253,7 +6235,7 @@ ${H}
           }
         }
       }
-  }, X = !t.trim(), de = (N = !1) => M(
+  }, X = !t.trim(), de = (N = !1) => D(
     "flex size-6.5 items-center justify-center rounded-lg transition-all cursor-pointer",
     N ? "bg-blue-100 text-blue-700 ring-1 ring-blue-500/30 shadow-2xs dark:bg-blue-950/90 dark:text-blue-300 dark:ring-blue-400/40" : "hover:bg-neutral-100 dark:hover:bg-neutral-700/70 hover:text-neutral-900 dark:hover:text-white"
   );
@@ -6289,10 +6271,23 @@ ${H}
             {
               type: "button",
               onMouseDown: (N) => N.preventDefault(),
-              onClick: () => T("**", "**", "negrita"),
+              onClick: () => M("**", "**", "negrita"),
               disabled: o || d,
               title: "Negrita (Ctrl+B)",
               "aria-label": "Negrita",
+              className: de(),
+              children: /* @__PURE__ */ e(za, { className: "size-3.5" })
+            }
+          ),
+          /* @__PURE__ */ e(
+            "button",
+            {
+              type: "button",
+              onMouseDown: (N) => N.preventDefault(),
+              onClick: () => M("*", "*", "cursiva"),
+              disabled: o || d,
+              title: "Cursiva (Ctrl+I)",
+              "aria-label": "Cursiva",
               className: de(),
               children: /* @__PURE__ */ e(_a, { className: "size-3.5" })
             }
@@ -6302,10 +6297,10 @@ ${H}
             {
               type: "button",
               onMouseDown: (N) => N.preventDefault(),
-              onClick: () => T("*", "*", "cursiva"),
+              onClick: () => M("<u>", "</u>", "subrayado"),
               disabled: o || d,
-              title: "Cursiva (Ctrl+I)",
-              "aria-label": "Cursiva",
+              title: "Subrayado (Ctrl+U)",
+              "aria-label": "Subrayado",
               className: de(),
               children: /* @__PURE__ */ e(Aa, { className: "size-3.5" })
             }
@@ -6315,25 +6310,12 @@ ${H}
             {
               type: "button",
               onMouseDown: (N) => N.preventDefault(),
-              onClick: () => T("<u>", "</u>", "subrayado"),
-              disabled: o || d,
-              title: "Subrayado (Ctrl+U)",
-              "aria-label": "Subrayado",
-              className: de(),
-              children: /* @__PURE__ */ e(Ea, { className: "size-3.5" })
-            }
-          ),
-          /* @__PURE__ */ e(
-            "button",
-            {
-              type: "button",
-              onMouseDown: (N) => N.preventDefault(),
-              onClick: () => T("~~", "~~", "tachado"),
+              onClick: () => M("~~", "~~", "tachado"),
               disabled: o || d,
               title: "Tachado (Ctrl+Shift+X)",
               "aria-label": "Tachado",
               className: de(),
-              children: /* @__PURE__ */ e(Ia, { className: "size-3.5" })
+              children: /* @__PURE__ */ e(Ea, { className: "size-3.5" })
             }
           ),
           /* @__PURE__ */ e("span", { className: "mx-0.5 h-3.5 w-px bg-neutral-200 dark:bg-neutral-700" }),
@@ -6347,7 +6329,7 @@ ${H}
               title: "Lista de viñetas",
               "aria-label": "Lista de viñetas",
               className: de(),
-              children: /* @__PURE__ */ e(Ta, { className: "size-3.5" })
+              children: /* @__PURE__ */ e(Ia, { className: "size-3.5" })
             }
           ),
           /* @__PURE__ */ e(
@@ -6374,7 +6356,7 @@ ${H}
               title: "Insertar código (Ctrl+E)",
               "aria-label": "Código",
               className: de(),
-              children: /* @__PURE__ */ e(Da, { className: "size-3.5" })
+              children: /* @__PURE__ */ e(Ta, { className: "size-3.5" })
             }
           ),
           /* @__PURE__ */ e(
@@ -6388,7 +6370,7 @@ ${H}
               title: "Insertar enlace Markdown (Ctrl+K)",
               "aria-label": "Insertar enlace",
               className: de(v),
-              children: /* @__PURE__ */ e(Pa, { className: "size-3.5" })
+              children: /* @__PURE__ */ e(Da, { className: "size-3.5" })
             }
           ),
           /* @__PURE__ */ e("span", { className: "mx-0.5 h-3.5 w-px bg-neutral-200 dark:bg-neutral-700" }),
@@ -6403,7 +6385,7 @@ ${H}
               title: w ? "Ocultar vista previa" : "Vista previa de Markdown",
               "aria-label": "Vista previa",
               className: de(w),
-              children: w ? /* @__PURE__ */ e(Ra, { className: "size-3.5" }) : /* @__PURE__ */ e(ja, { className: "size-3.5" })
+              children: w ? /* @__PURE__ */ e(Pa, { className: "size-3.5" }) : /* @__PURE__ */ e(Ra, { className: "size-3.5" })
             }
           )
         ] }) }),
@@ -6425,7 +6407,7 @@ ${H}
               value: y,
               onChange: (N) => S(N.target.value),
               onKeyDown: (N) => {
-                N.key === "Enter" && (N.preventDefault(), D());
+                N.key === "Enter" && (N.preventDefault(), T());
               },
               placeholder: "https://...",
               className: "h-6.5 min-w-0 flex-1 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-2 text-xs text-neutral-800 dark:text-neutral-100 outline-none focus:border-blue-500"
@@ -6436,7 +6418,7 @@ ${H}
             {
               type: "button",
               onMouseDown: (N) => N.preventDefault(),
-              onClick: D,
+              onClick: T,
               className: "inline-flex h-6.5 items-center gap-1 rounded-lg bg-blue-600 px-2 text-[11px] font-medium text-white hover:bg-blue-700 transition-colors cursor-pointer",
               children: [
                 /* @__PURE__ */ e(Ur, { className: "size-3" }),
@@ -6501,11 +6483,11 @@ ${H}
             disabled: o || d,
             title: "Formato de texto enriquecido (Markdown)",
             "aria-label": "Formato de texto enriquecido",
-            className: M(
+            className: D(
               "relative flex size-8 shrink-0 items-center justify-center rounded-full transition-colors cursor-pointer",
               p ? "bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400" : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-700 dark:text-neutral-400 dark:hover:bg-neutral-700 dark:hover:text-neutral-200"
             ),
-            children: /* @__PURE__ */ e(La, { className: "size-4" })
+            children: /* @__PURE__ */ e(ja, { className: "size-4" })
           }
         ),
         /* @__PURE__ */ e("div", { className: "relative min-w-0 flex-1", children: /* @__PURE__ */ e(
@@ -6551,7 +6533,7 @@ function fl({ className: t }) {
     "div",
     {
       "aria-hidden": "true",
-      className: M(
+      className: D(
         "pointer-events-none absolute inset-0 overflow-hidden select-none",
         t
       ),
@@ -6831,7 +6813,7 @@ function pl({
             /* @__PURE__ */ e("span", { children: "Creando ticket..." })
           ] }) : /* @__PURE__ */ i(Fe, { children: [
             /* @__PURE__ */ e("span", { children: "📝 Dejar como ticket y cerrar chat" }),
-            /* @__PURE__ */ e(Ba, { className: "size-3.5" })
+            /* @__PURE__ */ e(La, { className: "size-3.5" })
           ] })
         }
       ) }) : null
@@ -6853,7 +6835,7 @@ function pl({
     ] })
   ] }) : /* @__PURE__ */ i("form", { onSubmit: w, className: "flex flex-col", children: [
     /* @__PURE__ */ e(ar, { className: "p-4.5 pb-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-0", children: /* @__PURE__ */ i("div", { className: "flex items-center gap-2.5", children: [
-      /* @__PURE__ */ e("div", { className: "flex size-9 items-center justify-center rounded-xl bg-white/20 backdrop-blur-xs text-white", children: /* @__PURE__ */ e(Fa, { className: "size-5" }) }),
+      /* @__PURE__ */ e("div", { className: "flex size-9 items-center justify-center rounded-xl bg-white/20 backdrop-blur-xs text-white", children: /* @__PURE__ */ e(Ba, { className: "size-5" }) }),
       /* @__PURE__ */ i("div", { children: [
         /* @__PURE__ */ e(sr, { className: "text-sm font-bold text-white", children: "Hablar con un técnico" }),
         /* @__PURE__ */ e(ir, { className: "text-[11px] text-blue-100 mt-0.5", children: "Indica el motivo por el cual requieres asistencia especializada" })
@@ -6990,7 +6972,7 @@ function xl({
                   children: /* @__PURE__ */ e(
                     Ir,
                     {
-                      className: M(
+                      className: D(
                         "size-7 transition-colors",
                         v ? "fill-amber-400 text-amber-400 drop-shadow-2xs" : "fill-transparent text-neutral-300 dark:text-neutral-600"
                       )
@@ -7082,12 +7064,12 @@ function gl({
   renderOptions: p
 }) {
   var Ue, Xe, bt, st, ut, it;
-  const [x, w] = k(!1), [g, v] = k(!1), [b, y] = k(!1), [S, $] = k(null), [z, I] = k(!1), [J, U] = k(!1), T = Kr(), {
+  const [x, w] = k(!1), [g, v] = k(!1), [b, y] = k(!1), [S, $] = k(null), [z, I] = k(!1), [J, U] = k(!1), M = Kr(), {
     mutateAsync: B,
     isLoading: A,
     error: P
   } = Zi(), {
-    mutateAsync: D,
+    mutateAsync: T,
     isLoading: j,
     error: q
   } = Mn(), {
@@ -7123,7 +7105,7 @@ function gl({
       }));
     },
     onAssigned: (R) => {
-      I(!1), w(!1), $(null), Te.success(
+      I(!1), w(!1), $(null), Me.success(
         R.message || (R.technician ? `Asignado con ${R.technician.name}` : "Asignación completada")
       ), o == null || o(R);
     }
@@ -7183,11 +7165,11 @@ function gl({
       return;
     }
     if (R.action === "poll_queue" || R.id === "poll_queue") {
-      I(!0), Te.info("Consultando disponibilidad en vivo cada 5 segundos...");
+      I(!0), Me.info("Consultando disponibilidad en vivo cada 5 segundos...");
       return;
     }
     if (R.action === "convert_ticket" || R.id === "convert_ticket") {
-      Me();
+      Te();
       return;
     }
     const be = (R.label || "").toLowerCase();
@@ -7203,25 +7185,25 @@ function gl({
         session_id: se,
         reason: R
       });
-      ee != null && ee.session_uuid && Mt(t.id, String(ee.session_uuid)), ee != null && ee.conversation_id ? (w(!1), $(null), I(!1), Te.success(
+      ee != null && ee.session_uuid && Tt(t.id, String(ee.session_uuid)), ee != null && ee.conversation_id ? (w(!1), $(null), I(!1), Me.success(
         ee.message || (ee.technician ? `Asistencia iniciada con ${ee.technician.name}` : "Conversación con técnico iniciada"),
         ee.ticket ? {
           description: `Ticket #${ee.ticket.number || ee.ticket.id}`
         } : void 0
-      )) : (ee == null ? void 0 : ee.status) === "in_queue" || ee != null && ee.message && !(ee != null && ee.ticket) ? ($(ee), I(!0)) : (w(!1), $(null), I(!1), ee != null && ee.ticket && Te.info(ee.message || "Ticket de soporte registrado", {
+      )) : (ee == null ? void 0 : ee.status) === "in_queue" || ee != null && ee.message && !(ee != null && ee.ticket) ? ($(ee), I(!0)) : (w(!1), $(null), I(!1), ee != null && ee.ticket && Me.info(ee.message || "Ticket de soporte registrado", {
         description: `Ticket #${ee.ticket.number || ee.ticket.id}`
       })), o == null || o(ee);
     } catch (se) {
       const ee = ((he = (be = se == null ? void 0 : se.response) == null ? void 0 : be.data) == null ? void 0 : he.message) || (se == null ? void 0 : se.message) || "Error al procesar la solicitud con el técnico";
-      Te.error(ee);
+      Me.error(ee);
     }
-  }, Me = async () => {
+  }, Te = async () => {
     var R, be;
     try {
       const he = de(), se = await Z({
         session_id: he
       });
-      wt(t.id), w(!1), $(null), I(!1), y(!0), Te.success(
+      wt(t.id), w(!1), $(null), I(!1), y(!0), Me.success(
         (se == null ? void 0 : se.message) || "Se ha creado el ticket de soporte y se ha cerrado el chat.",
         se != null && se.ticket ? {
           description: `Ticket #${se.ticket.number || se.ticket.id}`
@@ -7229,11 +7211,11 @@ function gl({
       );
     } catch (he) {
       const se = ((be = (R = he == null ? void 0 : he.response) == null ? void 0 : R.data) == null ? void 0 : be.message) || (he == null ? void 0 : he.message) || "Error al convertir en ticket";
-      Te.error(se);
+      Me.error(se);
     }
   }, We = () => {
     var R, be;
-    T ? Wt.start({
+    M ? Wt.start({
       sessionId: `${t.id}`,
       conversationId: t.id,
       userId: C.currentUserId || "",
@@ -7241,7 +7223,7 @@ function gl({
       senderMessengerId: C.currentUserId || "",
       onCallEnded: (he) => {
         var se;
-        he.outcome === "escalated_live" && ((se = he.data) != null && se.conversation_id) && Te.success("Tu llamada ha sido transferida a un técnico de soporte."), C.refetchMessages();
+        he.outcome === "escalated_live" && ((se = he.data) != null && se.conversation_id) && Me.success("Tu llamada ha sido transferida a un técnico de soporte."), C.refetchMessages();
       }
     }) : U(!0);
   }, Re = async ({
@@ -7251,13 +7233,13 @@ function gl({
   }) => {
     var se, ee;
     try {
-      const De = de(), Ie = await D({
+      const De = de(), Ie = await T({
         session_id: De,
         helpful: he,
         comment: be,
         rating: R
       });
-      wt(t.id), v(!1), y(!0), Te.success(
+      wt(t.id), v(!1), y(!0), Me.success(
         (Ie == null ? void 0 : Ie.message) || "¡Gracias por tu calificación! El caso ha sido marcado como resuelto.",
         Ie != null && Ie.ticket ? {
           description: `Ticket #${Ie.ticket.number || Ie.ticket.id}`
@@ -7265,7 +7247,7 @@ function gl({
       ), d == null || d(Ie);
     } catch (De) {
       const Ie = ((ee = (se = De == null ? void 0 : De.response) == null ? void 0 : se.data) == null ? void 0 : ee.message) || (De == null ? void 0 : De.message) || "Error al finalizar y calificar la atención";
-      Te.error(Ie);
+      Me.error(Ie);
     }
   };
   return /* @__PURE__ */ i(Xs, { value: Ve, children: [
@@ -7297,7 +7279,7 @@ function gl({
           /* @__PURE__ */ i("div", { className: "relative flex flex-1 min-h-0 w-full flex-col overflow-hidden bg-[#f4f6f8]/70 dark:bg-[#0a0f1d]", children: [
             m && /* @__PURE__ */ e(fl, {}),
             V && /* @__PURE__ */ e("div", { className: "absolute inset-0 z-50 flex flex-col items-center justify-center bg-blue-500/10 dark:bg-blue-600/20 backdrop-blur-xs border-2 border-dashed border-blue-500/70 dark:border-blue-400/70 rounded-2xl m-2 pointer-events-none transition-all duration-200 animate-in fade-in zoom-in-95", children: /* @__PURE__ */ i("div", { className: "flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/95 dark:bg-neutral-900/95 shadow-xl border border-blue-500/20 text-center max-w-xs mx-4", children: [
-              /* @__PURE__ */ e("div", { className: "flex size-14 items-center justify-center rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 shadow-inner", children: /* @__PURE__ */ e($a, { className: "size-7 animate-bounce" }) }),
+              /* @__PURE__ */ e("div", { className: "flex size-14 items-center justify-center rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 shadow-inner", children: /* @__PURE__ */ e(Fa, { className: "size-7 animate-bounce" }) }),
               /* @__PURE__ */ i("div", { children: [
                 /* @__PURE__ */ e("p", { className: "text-sm font-semibold text-neutral-800 dark:text-neutral-100", children: "Suelta tu imagen aquí" }),
                 /* @__PURE__ */ e("p", { className: "text-xs text-neutral-500 dark:text-neutral-400 mt-0.5", children: "Se adjuntará para que puedas enviarla" })
@@ -7364,7 +7346,7 @@ function gl({
         isSubmitting: A,
         queueData: S,
         isPollingQueue: z,
-        onConvertToTicket: Me,
+        onConvertToTicket: Te,
         isConvertingToTicket: X,
         onActionSelect: (R) => {
           w(!1), $(null), Le(R);
@@ -7382,8 +7364,8 @@ function gl({
         error: ((st = (bt = q == null ? void 0 : q.response) == null ? void 0 : bt.data) == null ? void 0 : st.message) || (q == null ? void 0 : q.message)
       }
     ),
-    !T && /* @__PURE__ */ e(
-      Pn,
+    !M && /* @__PURE__ */ e(
+      Dn,
       {
         open: J,
         onOpenChange: U,
@@ -7394,7 +7376,7 @@ function gl({
         senderMessengerId: C.currentUserId || "",
         onCallEnded: (R) => {
           var be;
-          R.outcome === "escalated_live" && ((be = R.data) != null && be.conversation_id) && Te.success("Tu llamada ha sido transferida a un técnico de soporte."), R.outcome === "resolved" && (wt(t.id), y(!0)), C.refetchMessages();
+          R.outcome === "escalated_live" && ((be = R.data) != null && be.conversation_id) && Me.success("Tu llamada ha sido transferida a un técnico de soporte."), R.outcome === "resolved" && (wt(t.id), y(!0)), C.refetchMessages();
         }
       }
     )
@@ -7474,7 +7456,7 @@ function vl({
           onClick: n,
           className: "flex-1 gap-1.5 text-xs font-medium cursor-pointer",
           children: [
-            /* @__PURE__ */ e(kn, { className: "size-3.5" }),
+            /* @__PURE__ */ e(Nn, { className: "size-3.5" }),
             /* @__PURE__ */ e("span", { children: "Nueva Consulta" })
           ]
         }
@@ -7496,7 +7478,7 @@ function vl({
     ] })
   ] });
 }
-function Hn(t, r = 300) {
+function Un(t, r = 300) {
   const [n, a] = k(t);
   return re(() => {
     const s = setTimeout(() => {
@@ -7525,12 +7507,12 @@ function Qr(t) {
   const $ = W(u);
   $.current = u;
   const z = W(0), I = W(!0), J = JSON.stringify(r), U = Y(async () => {
-    var D, j;
+    var T, j;
     const P = ++z.current;
     x(!0), b(!1), f(null);
     try {
       const q = await y.current();
-      return P === z.current && (c(q), g(!0), b(!1), f(null), x(!1), (D = S.current) == null || D.call(S, q)), q;
+      return P === z.current && (c(q), g(!0), b(!1), f(null), x(!1), (T = S.current) == null || T.call(S, q)), q;
     } catch (q) {
       if (P === z.current) {
         const Z = q;
@@ -7548,11 +7530,11 @@ function Qr(t) {
       typeof l == "function" ? (P) => l(P) : l
     ) : o || c(void 0)), I.current = !1, U();
   }, [a, J, o]);
-  const T = ((A = h == null ? void 0 : h.response) == null ? void 0 : A.data) ?? (h == null ? void 0 : h.data) ?? {}, B = a && p && m === void 0;
+  const M = ((A = h == null ? void 0 : h.response) == null ? void 0 : A.data) ?? (h == null ? void 0 : h.data) ?? {}, B = a && p && m === void 0;
   return {
     data: m,
     error: h,
-    errors: T,
+    errors: M,
     isLoading: B,
     isPending: B,
     isFetching: p,
@@ -7579,7 +7561,7 @@ const wl = (t) => {
     errors: n.errors,
     refetch: n.refetch
   };
-}, Wn = () => {
+}, Hn = () => {
   const t = Y(async (r) => {
     var s;
     const n = await Vs(r), a = ((s = n.data) == null ? void 0 : s.data) ?? n.data;
@@ -7598,26 +7580,26 @@ function yl({
   onOpenChange: r,
   onSuccess: n
 }) {
-  const { currentUserId: a } = at(), [s, l] = k("direct"), [o, d] = k(""), u = Hn(o, 300), [m, c] = k(null), [h, f] = k([]), [p, x] = k(""), { data: w, isLoading: g } = wl({
+  const { currentUserId: a } = at(), [s, l] = k("direct"), [o, d] = k(""), u = Un(o, 300), [m, c] = k(null), [h, f] = k([]), [p, x] = k(""), { data: w, isLoading: g } = wl({
     enable: t,
     params: {
       sort: "name",
       paginate: "false",
       ...u.trim() ? { filter: { name: u.trim() } } : {}
     }
-  }), { mutateAsync: v, isLoading: b } = Wn(), y = Ge(() => (w || []).filter((T) => String(T.id) !== String(a)), [w, a]), S = (T) => {
-    f((B) => B.some((P) => P.id === T.id) ? B.filter((P) => P.id !== T.id) : [...B, T]);
-  }, $ = (T) => {
-    f((B) => B.filter((A) => A.id !== T));
+  }), { mutateAsync: v, isLoading: b } = Hn(), y = Ge(() => (w || []).filter((M) => String(M.id) !== String(a)), [w, a]), S = (M) => {
+    f((B) => B.some((P) => P.id === M.id) ? B.filter((P) => P.id !== M.id) : [...B, M]);
+  }, $ = (M) => {
+    f((B) => B.filter((A) => A.id !== M));
   }, z = () => {
     c(null), f([]), x(""), d(""), l("direct");
-  }, I = (T) => {
-    T || z(), r(T);
-  }, J = async (T) => {
-    var B, A, P, D;
-    if (T.preventDefault(), s === "direct") {
+  }, I = (M) => {
+    M || z(), r(M);
+  }, J = async (M) => {
+    var B, A, P, T;
+    if (M.preventDefault(), s === "direct") {
       if (!m) {
-        Te.warning("Por favor, selecciona un usuario para iniciar la conversación.");
+        Me.warning("Por favor, selecciona un usuario para iniciar la conversación.");
         return;
       }
       try {
@@ -7626,18 +7608,18 @@ function yl({
           user_id: Number(m),
           sender_id: Number(a)
         });
-        Te.success("Conversación iniciada correctamente"), I(!1), n && j && n(j);
+        Me.success("Conversación iniciada correctamente"), I(!1), n && j && n(j);
       } catch (j) {
         const q = ((A = (B = j == null ? void 0 : j.response) == null ? void 0 : B.data) == null ? void 0 : A.message) || (j == null ? void 0 : j.message) || "Error al iniciar la conversación";
-        Te.error(q);
+        Me.error(q);
       }
     } else {
       if (!p.trim()) {
-        Te.warning("Por favor, ingresa el nombre del grupo.");
+        Me.warning("Por favor, ingresa el nombre del grupo.");
         return;
       }
       if (h.length === 0) {
-        Te.warning("Por favor, selecciona al menos un participante para el grupo.");
+        Me.warning("Por favor, selecciona al menos un participante para el grupo.");
         return;
       }
       try {
@@ -7647,10 +7629,10 @@ function yl({
           user_ids: h.map((q) => Number(q.id)),
           sender_id: Number(a)
         });
-        Te.success("Grupo creado correctamente"), I(!1), n && j && n(j);
+        Me.success("Grupo creado correctamente"), I(!1), n && j && n(j);
       } catch (j) {
-        const q = ((D = (P = j == null ? void 0 : j.response) == null ? void 0 : P.data) == null ? void 0 : D.message) || (j == null ? void 0 : j.message) || "Error al crear el grupo";
-        Te.error(q);
+        const q = ((T = (P = j == null ? void 0 : j.response) == null ? void 0 : P.data) == null ? void 0 : T.message) || (j == null ? void 0 : j.message) || "Error al crear el grupo";
+        Me.error(q);
       }
     }
   }, U = b || s === "direct" && !m || s === "group" && (!p.trim() || h.length === 0);
@@ -7664,12 +7646,12 @@ function yl({
         ] })
       ] }),
       /* @__PURE__ */ e("div", { className: "mt-3.5", children: /* @__PURE__ */ e(
-        In,
+        En,
         {
           value: s,
-          onValueChange: (T) => l(T),
+          onValueChange: (M) => l(M),
           className: "w-full",
-          children: /* @__PURE__ */ i(Tn, { className: "w-full h-9 rounded-xl bg-neutral-200/60 dark:bg-neutral-800 p-0.5 text-xs", children: [
+          children: /* @__PURE__ */ i(In, { className: "w-full h-9 rounded-xl bg-neutral-200/60 dark:bg-neutral-800 p-0.5 text-xs", children: [
             /* @__PURE__ */ i(
               or,
               {
@@ -7709,7 +7691,7 @@ function yl({
           {
             placeholder: "Ej. Soporte Técnico L2, Equipo Infraestructura...",
             value: p,
-            onChange: (T) => x(T.target.value),
+            onChange: (M) => x(M.target.value),
             className: "h-9 text-xs",
             required: !0
           }
@@ -7732,8 +7714,8 @@ function yl({
             }
           )
         ] }),
-        /* @__PURE__ */ e("div", { className: "flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 rounded-xl bg-neutral-100/60 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-800", children: h.map((T) => {
-          const B = qt(T.attributes.name);
+        /* @__PURE__ */ e("div", { className: "flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 rounded-xl bg-neutral-100/60 dark:bg-neutral-800/40 border border-neutral-200 dark:border-neutral-800", children: h.map((M) => {
+          const B = qt(M.attributes.name);
           return /* @__PURE__ */ i(
             vt,
             {
@@ -7744,7 +7726,7 @@ function yl({
                   nt,
                   {
                     name: B,
-                    src: T.attributes.avatar_url,
+                    src: M.attributes.avatar_url,
                     size: "xs"
                   }
                 ),
@@ -7753,14 +7735,14 @@ function yl({
                   "button",
                   {
                     type: "button",
-                    onClick: () => $(T.id),
+                    onClick: () => $(M.id),
                     className: "rounded-full p-0.5 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 cursor-pointer",
                     children: /* @__PURE__ */ e(et, { className: "size-3" })
                   }
                 )
               ]
             },
-            T.id
+            M.id
           );
         }) })
       ] }),
@@ -7773,14 +7755,14 @@ function yl({
           ] })
         ] }),
         /* @__PURE__ */ i("div", { className: "relative flex h-9 w-full items-center gap-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/50 px-2.5 transition-colors focus-within:border-blue-500 focus-within:bg-white dark:focus-within:bg-neutral-900 focus-within:ring-2 focus-within:ring-blue-500/20", children: [
-          /* @__PURE__ */ e(Sn, { className: "size-3.5 shrink-0 text-neutral-400" }),
+          /* @__PURE__ */ e(Cn, { className: "size-3.5 shrink-0 text-neutral-400" }),
           /* @__PURE__ */ e(
             "input",
             {
               type: "text",
               placeholder: "Buscar por nombre...",
               value: o,
-              onChange: (T) => d(T.target.value),
+              onChange: (M) => d(M.target.value),
               className: "w-full bg-transparent text-xs text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 outline-none"
             }
           ),
@@ -7801,15 +7783,15 @@ function yl({
       ] }) : y.length === 0 ? /* @__PURE__ */ i("div", { className: "flex h-56 flex-col items-center justify-center p-6 text-center text-xs text-neutral-500", children: [
         /* @__PURE__ */ e("p", { className: "font-medium text-neutral-700 dark:text-neutral-300", children: "No se encontraron usuarios" }),
         /* @__PURE__ */ e("p", { className: "text-[11px] mt-1", children: "Prueba con otro término de búsqueda" })
-      ] }) : /* @__PURE__ */ e("div", { className: "divide-y divide-neutral-100 dark:divide-neutral-800/60 p-1.5", children: y.map((T) => {
-        const B = m === T.id, A = h.some((j) => j.id === T.id), P = s === "direct" ? B : A, D = qt(T.attributes.name);
+      ] }) : /* @__PURE__ */ e("div", { className: "divide-y divide-neutral-100 dark:divide-neutral-800/60 p-1.5", children: y.map((M) => {
+        const B = m === M.id, A = h.some((j) => j.id === M.id), P = s === "direct" ? B : A, T = qt(M.attributes.name);
         return /* @__PURE__ */ i(
           "div",
           {
             onClick: () => {
-              s === "direct" ? c(T.id) : S(T);
+              s === "direct" ? c(M.id) : S(M);
             },
-            className: M(
+            className: D(
               "flex items-center justify-between gap-2.5 p-2 rounded-xl cursor-pointer transition-colors",
               P ? "bg-blue-50 dark:bg-blue-950/60 text-blue-900 dark:text-blue-100 font-medium" : "hover:bg-neutral-100/70 dark:hover:bg-neutral-800/60 text-neutral-800 dark:text-neutral-200"
             ),
@@ -7818,17 +7800,17 @@ function yl({
                 /* @__PURE__ */ e(
                   nt,
                   {
-                    name: D,
-                    src: T.attributes.avatar_url,
+                    name: T,
+                    src: M.attributes.avatar_url,
                     size: "sm"
                   }
                 ),
-                /* @__PURE__ */ e("div", { className: "min-w-0 flex-1", children: /* @__PURE__ */ e("p", { className: "truncate text-xs font-medium text-neutral-900 dark:text-neutral-100 capitalize", children: D }) })
+                /* @__PURE__ */ e("div", { className: "min-w-0 flex-1", children: /* @__PURE__ */ e("p", { className: "truncate text-xs font-medium text-neutral-900 dark:text-neutral-100 capitalize", children: T }) })
               ] }),
               /* @__PURE__ */ e("div", { className: "shrink-0 pl-1", children: /* @__PURE__ */ e(
                 "div",
                 {
-                  className: M(
+                  className: D(
                     "flex size-5 items-center justify-center rounded-full border transition-all",
                     P ? "border-blue-600 bg-blue-600 text-white" : "border-neutral-300 dark:border-neutral-700 bg-transparent text-transparent"
                   ),
@@ -7837,7 +7819,7 @@ function yl({
               ) })
             ]
           },
-          T.id
+          M.id
         );
       }) }) }) })
     ] }),
@@ -7896,9 +7878,9 @@ const Nl = (t) => {
   showToastOnUnread: t = !0,
   isActive: r = !0
 } = {}) => {
-  const { config: n, currentUser: a, currentUserId: s } = at(), { mutateAsync: l } = Ln(), o = dt({
+  const { config: n, currentUser: a, currentUserId: s } = at(), { mutateAsync: l } = jn(), o = dt({
     permission: ["messenger_chat.read"]
-  }), [d, u] = k("0"), [m, c] = k("all"), [h, f] = k(""), p = Hn(h, 300), x = Ge(() => {
+  }), [d, u] = k("0"), [m, c] = k("all"), [h, f] = k(""), p = Un(h, 300), x = Ge(() => {
     const E = {
       closed: d
     };
@@ -7917,7 +7899,7 @@ const Nl = (t) => {
   } = Nl({
     params: x,
     enable: !!s && o
-  }), [$, z] = k(""), [I, J] = k(null), [U, T] = k(!1), [B, A] = k(!1), [P, D] = k(!1), j = Ge(() => {
+  }), [$, z] = k(""), [I, J] = k(null), [U, M] = k(!1), [B, A] = k(!1), [P, T] = k(!1), j = Ge(() => {
     let E = w;
     return I && !w.some((H) => String(H.id) === String(I.id)) && (E = [I, ...w]), !r || !$ ? E : E.map((H) => String(H.id) === String($) && H.attributes.unread_count > 0 ? {
       ...H,
@@ -7929,7 +7911,7 @@ const Nl = (t) => {
   }, [I, r, w, $]), q = Y(
     (E) => {
       const H = s && String(E.message.sender_id) !== String(s), F = r && String(E.conversation_id) === String($);
-      H && (cr(F ? "focused" : "unfocused"), t && !F && Te.info("Nuevo mensaje", {
+      H && (cr(F ? "focused" : "unfocused"), t && !F && Me.info("Nuevo mensaje", {
         id: `conversation-message-${E.message.id}`,
         description: E.message.body || "Tienes un mensaje nuevo",
         action: {
@@ -8015,7 +7997,7 @@ const Nl = (t) => {
     };
   }, [y, d, S]), re(() => {
     if (s)
-      return $n(
+      return Fn(
         n.reverb,
         s,
         q,
@@ -8063,17 +8045,17 @@ const Nl = (t) => {
       z(""), A(!1);
     },
     refetchConversations: y,
-    setIsContextPanelOpen: T,
-    setIsNewConversationOpen: D,
+    setIsContextPanelOpen: M,
+    setIsNewConversationOpen: T,
     goBackToConversationList: () => A(!1),
     handleConversationCreated: (E) => {
-      J(E), z(String(E.id)), A(!0), D(!1), y();
+      J(E), z(String(E.id)), A(!0), T(!1), y();
     }
   };
 }, Cl = () => {
   const t = Y(async (r) => {
     var s;
-    const n = await Ms(r), a = ((s = n.data) == null ? void 0 : s.data) ?? n.data;
+    const n = await Ts(r), a = ((s = n.data) == null ? void 0 : s.data) ?? n.data;
     return typeof window < "u" && (a != null && a.conversation_id) && window.dispatchEvent(
       new CustomEvent("messenger:conversation-created", {
         detail: { conversationId: a.conversation_id }
@@ -8083,7 +8065,7 @@ const Nl = (t) => {
   return pt(
     t
   );
-}, qn = ["/messenger"];
+}, Wn = ["/messenger"];
 function bn(t, r) {
   if (!t || !r) return !1;
   const n = (t.startsWith("/") ? t : `/${t}`).toLowerCase().replace(/\/+$/, "") || "/", a = (r.startsWith("/") ? r : `/${r}`).toLowerCase().trim();
@@ -8119,7 +8101,7 @@ if (typeof window < "u") {
   }
 }
 function Sl({
-  hiddenPaths: t = qn,
+  hiddenPaths: t = Wn,
   showOnlyPaths: r,
   hideCondition: n,
   hidden: a = !1,
@@ -8175,14 +8157,14 @@ function zl(t = "bottom-right") {
         J.clientX - u.current.startX,
         J.clientY - u.current.startY
       ) > 5 && (u.current.moved || (u.current.moved = !0, l(!0)), c.current && cancelAnimationFrame(c.current), c.current = requestAnimationFrame(() => {
-        const T = Math.max(
+        const M = Math.max(
           12,
           Math.min(window.innerWidth - y.width - 12, J.clientX - S)
         ), B = Math.max(
           12,
           Math.min(window.innerHeight - y.height - 12, J.clientY - $)
         );
-        d({ x: T, y: B });
+        d({ x: M, y: B });
       }));
     }, I = (J) => {
       if (window.removeEventListener("pointermove", z), window.removeEventListener("pointerup", I), window.removeEventListener("pointercancel", I), c.current && cancelAnimationFrame(c.current), u.current.moved) {
@@ -8230,19 +8212,19 @@ function _l({
           {
             type: "button",
             onClick: l,
-            className: M(
+            className: D(
               "flex h-14 w-14 items-center justify-center rounded-full cursor-grab active:cursor-grabbing shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40",
               d()
             ),
             "aria-label": u(),
             title: u(),
-            children: t ? /* @__PURE__ */ e(et, { className: "size-6 transition-transform duration-200 text-white" }) : s ? /* @__PURE__ */ e("div", { className: "relative flex items-center justify-center animate-in zoom-in-75 duration-200", children: /* @__PURE__ */ e(Wr, { className: "size-6 transition-transform duration-200 text-white" }) }) : a ? /* @__PURE__ */ e("div", { className: "relative flex items-center justify-center", children: /* @__PURE__ */ e(Je, { className: "size-6 animate-spin text-white" }) }) : /* @__PURE__ */ e("div", { className: "relative flex items-center justify-center", children: /* @__PURE__ */ e(Ua, { className: "size-6 transition-transform duration-200" }) })
+            children: t ? /* @__PURE__ */ e(et, { className: "size-6 transition-transform duration-200 text-white" }) : s ? /* @__PURE__ */ e("div", { className: "relative flex items-center justify-center animate-in zoom-in-75 duration-200", children: /* @__PURE__ */ e(Wr, { className: "size-6 transition-transform duration-200 text-white" }) }) : a ? /* @__PURE__ */ e("div", { className: "relative flex items-center justify-center", children: /* @__PURE__ */ e(Je, { className: "size-6 animate-spin text-white" }) }) : /* @__PURE__ */ e("div", { className: "relative flex items-center justify-center", children: /* @__PURE__ */ e($a, { className: "size-6 transition-transform duration-200" }) })
           }
         ),
         !t && s && /* @__PURE__ */ i(
           "span",
           {
-            className: M(
+            className: D(
               "absolute -top-1 flex size-5 items-center justify-center rounded-full bg-rose-700 text-white shadow-lg ring-2 ring-white dark:ring-neutral-900 pointer-events-none animate-in zoom-in duration-200",
               n ? "-left-1" : "-right-1"
             ),
@@ -8256,7 +8238,7 @@ function _l({
         !t && !s && r > 0 && /* @__PURE__ */ i(
           "span",
           {
-            className: M(
+            className: D(
               "absolute -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1.5 text-[11px] font-bold text-white shadow-lg ring-2 ring-white dark:ring-neutral-900 pointer-events-none animate-in zoom-in duration-200",
               n ? "-left-1" : "-right-1"
             ),
@@ -8271,9 +8253,9 @@ function _l({
     }
   );
 }
-const Al = "1.4.0", El = {
+const Al = "1.5.0", El = {
   version: Al
-}, On = El.version;
+}, qn = El.version;
 function Zr({
   onNewConversation: t,
   showNewButton: r = !0,
@@ -8286,19 +8268,19 @@ function Zr({
   return l ? /* @__PURE__ */ i(
     "div",
     {
-      className: M(
+      className: D(
         "shrink-0 border-t border-neutral-200 dark:border-neutral-800 p-2.5 px-3 bg-neutral-50/80 dark:bg-neutral-900/80 flex items-center gap-2 text-neutral-500 dark:text-neutral-400",
         n
       ),
       children: [
-        /* @__PURE__ */ e(yn, { className: "size-3.5 shrink-0 text-red-500" }),
+        /* @__PURE__ */ e(Ua, { className: "size-3.5 shrink-0 text-red-500" }),
         /* @__PURE__ */ e("span", { className: "truncate text-[11px] font-medium", children: "Sin conexión • No disponible" })
       ]
     }
   ) : s ? /* @__PURE__ */ i(
     "div",
     {
-      className: M(
+      className: D(
         "shrink-0 border-t border-neutral-200 dark:border-neutral-800 p-2.5 px-3 bg-neutral-50/70 dark:bg-neutral-900/70 flex items-center justify-between gap-2.5",
         n
       ),
@@ -8316,7 +8298,7 @@ function Zr({
   ) : /* @__PURE__ */ i(
     "div",
     {
-      className: M(
+      className: D(
         "shrink-0 border-t border-neutral-200 dark:border-neutral-800 p-2.5 px-3 bg-neutral-50/70 dark:bg-neutral-900/70 flex items-center justify-between gap-2.5",
         n
       ),
@@ -8330,7 +8312,7 @@ function Zr({
               /* @__PURE__ */ e("span", { className: "text-neutral-300 dark:text-neutral-700 select-none", children: "•" }),
               /* @__PURE__ */ i("span", { className: "font-mono text-[10px] text-neutral-400 dark:text-neutral-500 shrink-0", children: [
                 "v",
-                On
+                qn
               ] })
             ] })
           ] })
@@ -8374,7 +8356,7 @@ function Il({
         children: [
           /* @__PURE__ */ i("div", { className: "flex items-center justify-between", children: [
             /* @__PURE__ */ i("div", { className: "flex items-center gap-2.5", children: [
-              /* @__PURE__ */ e("div", { className: "flex size-9 items-center justify-center rounded-xl bg-white/15 backdrop-blur-md", children: /* @__PURE__ */ e(Tr, { className: "size-5 text-white" }) }),
+              /* @__PURE__ */ e("div", { className: "flex size-9 items-center justify-center rounded-xl bg-white/15 backdrop-blur-md", children: /* @__PURE__ */ e(Mr, { className: "size-5 text-white" }) }),
               /* @__PURE__ */ i("div", { children: [
                 /* @__PURE__ */ e("h3", { className: "text-sm font-bold leading-none text-white", children: t }),
                 /* @__PURE__ */ i("p", { className: "text-[11px] text-blue-100 mt-1 flex items-center gap-1.5", children: [
@@ -8413,7 +8395,7 @@ function Il({
           className: "group flex w-full items-center justify-between rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-800/40 p-3.5 text-left shadow-xs transition-all hover:border-blue-500/50 hover:bg-blue-50/50 dark:hover:bg-neutral-800 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed",
           children: [
             /* @__PURE__ */ i("div", { className: "flex items-center gap-3", children: [
-              /* @__PURE__ */ e("div", { className: "flex size-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 transition-colors group-hover:bg-blue-600 group-hover:text-white", children: s ? /* @__PURE__ */ e(Je, { className: "size-5 animate-spin" }) : /* @__PURE__ */ e(Tr, { className: "size-5" }) }),
+              /* @__PURE__ */ e("div", { className: "flex size-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 transition-colors group-hover:bg-blue-600 group-hover:text-white", children: s ? /* @__PURE__ */ e(Je, { className: "size-5 animate-spin" }) : /* @__PURE__ */ e(Mr, { className: "size-5" }) }),
               /* @__PURE__ */ i("div", { children: [
                 /* @__PURE__ */ e("h4", { className: "text-xs font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors", children: "Solicitar Asistencia" }),
                 /* @__PURE__ */ e("p", { className: "text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5", children: s ? "Iniciando conversación..." : a ? "Inicia atención inmediata con nuestro asistente" : "Ingresa asunto y mensaje para iniciar soporte" })
@@ -8459,7 +8441,7 @@ function Il({
           ] }),
           /* @__PURE__ */ i("span", { className: "text-[10px] font-mono text-neutral-400 dark:text-neutral-500", children: [
             "v",
-            On
+            qn
           ] })
         ] }),
         /* @__PURE__ */ e("p", { className: "leading-relaxed", children: "Tus solicitudes quedan registradas con trazabilidad y número de ticket en la plataforma de Helpdesk." })
@@ -8468,7 +8450,7 @@ function Il({
     /* @__PURE__ */ e(Zr, { onNewConversation: c })
   ] });
 }
-function Tl({
+function Ml({
   userId: t,
   userName: r,
   onSubmit: n,
@@ -8500,7 +8482,7 @@ function Tl({
   }, className: "sdi-messenger-root flex flex-col h-full w-full bg-white dark:bg-neutral-900", children: [
     /* @__PURE__ */ i("div", { className: "flex-1 overflow-y-auto p-4 space-y-4 text-neutral-800 dark:text-neutral-100", children: [
       /* @__PURE__ */ e("div", { className: "rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-gradient-to-b from-neutral-50/90 to-white dark:from-neutral-800/50 dark:to-neutral-900/50 p-3.5 shadow-2xs space-y-2", children: /* @__PURE__ */ i("div", { className: "flex items-center gap-2.5", children: [
-        /* @__PURE__ */ e("div", { className: "flex size-8 shrink-0 items-center justify-center rounded-lg bg-blue-600/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400", children: /* @__PURE__ */ e(Tr, { className: "size-4.5" }) }),
+        /* @__PURE__ */ e("div", { className: "flex size-8 shrink-0 items-center justify-center rounded-lg bg-blue-600/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400", children: /* @__PURE__ */ e(Mr, { className: "size-4.5" }) }),
         /* @__PURE__ */ i("div", { className: "min-w-0 flex-1", children: [
           /* @__PURE__ */ i("div", { className: "flex items-center gap-1.5", children: [
             /* @__PURE__ */ e("h4", { className: "text-xs font-semibold text-neutral-900 dark:text-neutral-100 truncate", children: r ? `Hola, ${r}` : "Nueva solicitud de soporte" }),
@@ -8608,7 +8590,7 @@ function Tl({
     ] })
   ] });
 }
-function Ml({
+function Tl({
   userId: t,
   userName: r,
   canViewChatList: n,
@@ -8682,7 +8664,7 @@ function Ml({
       }
     ),
     /* @__PURE__ */ e("div", { className: "flex-1 min-h-0 overflow-hidden flex flex-col", children: t && /* @__PURE__ */ e(
-      Tl,
+      Ml,
       {
         userId: t,
         userName: r,
@@ -8735,7 +8717,7 @@ const Dl = [
     {
       onClick: () => a(String(t.id)),
       "aria-current": f ? "true" : void 0,
-      className: M(
+      className: D(
         "group relative flex w-full min-w-0 cursor-pointer select-none flex-col gap-1.5 overflow-hidden rounded-xl p-3 transition-all",
         f ? "bg-blue-50/90 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-900" : "hover:bg-neutral-100/80 dark:hover:bg-neutral-800/60 border border-transparent"
       ),
@@ -8805,7 +8787,7 @@ function jl({
   return /* @__PURE__ */ i("div", { className: "sdi-messenger-root flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs", children: [
     /* @__PURE__ */ i("div", { className: "flex shrink-0 flex-col gap-2.5 border-b border-neutral-200 dark:border-neutral-800 p-3 bg-white dark:bg-neutral-900", children: [
       /* @__PURE__ */ i("div", { className: "group/search relative flex h-9 w-full items-center gap-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/50 px-2.5 transition-all duration-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus-within:border-blue-500 focus-within:bg-white dark:focus-within:bg-neutral-900 focus-within:ring-2 focus-within:ring-blue-500/20", children: [
-        /* @__PURE__ */ e(Sn, { className: "size-3.5 shrink-0 text-neutral-400 transition-colors group-focus-within/search:text-blue-600" }),
+        /* @__PURE__ */ e(Cn, { className: "size-3.5 shrink-0 text-neutral-400 transition-colors group-focus-within/search:text-blue-600" }),
         /* @__PURE__ */ e(
           "input",
           {
@@ -8829,12 +8811,12 @@ function jl({
         ) : /* @__PURE__ */ e("span", { className: "hidden shrink-0 rounded border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 px-1 py-0.5 font-mono text-[9px] font-medium text-neutral-400 sm:inline-block", children: "Buscar" })
       ] }),
       /* @__PURE__ */ e(
-        In,
+        En,
         {
           value: l,
           onValueChange: (b) => o(b),
           className: "w-full",
-          children: /* @__PURE__ */ i(Tn, { className: "h-8 w-full rounded-xl bg-neutral-100 dark:bg-neutral-800 p-0.5 text-xs", children: [
+          children: /* @__PURE__ */ i(In, { className: "h-8 w-full rounded-xl bg-neutral-100 dark:bg-neutral-800 p-0.5 text-xs", children: [
             /* @__PURE__ */ e(or, { value: "0", className: "text-[11px] font-medium", children: "Activos" }),
             /* @__PURE__ */ e(or, { value: "1", className: "text-[11px] font-medium", children: "Cerrados" })
           ] })
@@ -8847,7 +8829,7 @@ function jl({
           {
             type: "button",
             onClick: () => u(b.id),
-            className: M(
+            className: D(
               "flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-[10px] font-medium transition-colors cursor-pointer",
               y ? "bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800 font-semibold" : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700 hover:text-neutral-900 dark:hover:text-neutral-200 border border-transparent"
             ),
@@ -9063,7 +9045,7 @@ function Ql({
   defaultCorner: s = "bottom-right",
   initialConversation: l,
   title: o = "Centro de Ayuda SDI",
-  hiddenPaths: d = qn,
+  hiddenPaths: d = Wn,
   showOnlyPaths: u,
   hideCondition: m,
   hidden: c = !1,
@@ -9088,7 +9070,7 @@ function Ql({
       "messenger_chat_support.provide_support"
     ],
     operator: "OR"
-  }), { currentUser: b, isLoadingUser: y, hasError: S, error: $, config: z } = at(), I = b == null ? void 0 : b.id, J = ((_e = b == null ? void 0 : b.attributes) == null ? void 0 : _e.name) || "Usuario", U = t && w, T = r && g, B = n ?? z.supportWithBot ?? !0, { shouldHide: A } = Sl({
+  }), { currentUser: b, isLoadingUser: y, hasError: S, error: $, config: z } = at(), I = b == null ? void 0 : b.id, J = ((_e = b == null ? void 0 : b.attributes) == null ? void 0 : _e.name) || "Usuario", U = t && w, M = r && g, B = n ?? z.supportWithBot ?? !0, { shouldHide: A } = Sl({
     hiddenPaths: d,
     showOnlyPaths: u,
     hideCondition: m,
@@ -9096,7 +9078,7 @@ function Ql({
     currentPath: h
   }), {
     containerRef: P,
-    isDragging: D,
+    isDragging: T,
     dragPos: j,
     wasDraggedRef: q,
     isTop: Z,
@@ -9104,14 +9086,14 @@ function Ql({
     cornerContainerClass: de,
     cardOriginClass: N,
     startDrag: C
-  } = zl(s), [V, E] = k(!1), [H, F] = k(() => !U && !T ? "chat" : a === "list" && !U || a === "support-form" && (!T || B) ? "home" : a), {
+  } = zl(s), [V, E] = k(!1), [H, F] = k(() => !U && !M ? "chat" : a === "list" && !U || a === "support-form" && (!M || B) ? "home" : a), {
     mutateAsync: ce,
     isLoading: xe,
     error: te
   } = Cl(), {
     mutateAsync: we,
     isLoading: pe
-  } = Wn(), ue = async () => {
+  } = Hn(), ue = async () => {
     var G, ie;
     try {
       const ne = await we({
@@ -9119,14 +9101,14 @@ function Ql({
         sender_id: I ? Number(I) : void 0,
         user_id: I ? Number(I) : void 0
       });
-      ne && (We(ne), ye(ne), Te.success("Conversación iniciada con el Asistente Virtual"), F("chat"));
+      ne && (We(ne), ye(ne), Me.success("Conversación iniciada con el Asistente Virtual"), F("chat"));
     } catch (ne) {
       const fe = ((ie = (G = ne == null ? void 0 : ne.response) == null ? void 0 : G.data) == null ? void 0 : ie.message) || (ne == null ? void 0 : ne.message) || "Error al iniciar conversación con el bot";
-      Te.error(fe);
+      Me.error(fe);
     }
   }, Ve = () => {
     B ? ue() : F("support-form");
-  }, [Le, Ce] = k(null), [Me, We] = k(
+  }, [Le, Ce] = k(null), [Te, We] = k(
     null
   ), {
     conversations: Re,
@@ -9151,7 +9133,7 @@ function Ql({
   }), mt = Ge(() => !Re || !Array.isArray(Re) ? 0 : Re.reduce((G, ie) => {
     var ne;
     return G + (((ne = ie.attributes) == null ? void 0 : ne.unread_count) || 0);
-  }, 0), [Re]), Q = (Me ? Xe && String(Xe.id) === String(Me.id) ? Xe : Me : null) || l || Xe || null, lt = V && H === "chat" ? Q : null;
+  }, 0), [Re]), Q = (Te ? Xe && String(Xe.id) === String(Te.id) ? Xe : Te : null) || l || Xe || null, lt = V && H === "chat" ? Q : null;
   re(() => {
     Dt.set(lt), x == null || x(lt);
   }, [lt, x]), re(() => () => {
@@ -9160,14 +9142,14 @@ function Ql({
     if (typeof window > "u") return;
     const G = (ie) => {
       const ne = ie.detail, fe = ne != null && ne.conversationId ? String(ne.conversationId) : null, ve = Q != null && Q.id ? String(Q.id) : null;
-      fe && (ve === fe || String(Me == null ? void 0 : Me.id) === fe) && (We(null), De(), H === "chat" && F(U ? "list" : "home")), Ie();
+      fe && (ve === fe || String(Te == null ? void 0 : Te.id) === fe) && (We(null), De(), H === "chat" && F(U ? "list" : "home")), Ie();
     };
     return window.addEventListener("messenger:conversation-closed", G), () => {
       window.removeEventListener("messenger:conversation-closed", G);
     };
   }, [
     Q == null ? void 0 : Q.id,
-    Me == null ? void 0 : Me.id,
+    Te == null ? void 0 : Te.id,
     H,
     U,
     De,
@@ -9176,8 +9158,8 @@ function Ql({
     H === "chat" && !Q && F(U ? "list" : "home");
   }, [H, Q, U]);
   const xt = () => {
-    q.current || D || (V ? E(!1) : (E(!0), F(
-      a === "list" && !U ? T && !B ? "support-form" : "home" : a === "support-form" && (!T || B) ? U ? "list" : "home" : a || "home"
+    q.current || T || (V ? E(!1) : (E(!0), F(
+      a === "list" && !U ? M && !B ? "support-form" : "home" : a === "support-form" && (!M || B) ? U ? "list" : "home" : a || "home"
     )));
   };
   if (A || !y && !S && !v)
@@ -9215,14 +9197,14 @@ function Ql({
             users: [ke]
           }
         };
-        We(Oe), ye(Oe), Te.success(`Asistencia iniciada con ${K.technician.name}`, {
+        We(Oe), ye(Oe), Me.success(`Asistencia iniciada con ${K.technician.name}`, {
           description: `Ticket #${((ne = K.ticket) == null ? void 0 : ne.number) || ((fe = K.ticket) == null ? void 0 : fe.id)}`
         }), F("chat");
       } else
         Ce(K), F("no-technician");
     } catch (K) {
       const qe = ((He = (ve = K == null ? void 0 : K.response) == null ? void 0 : ve.data) == null ? void 0 : He.message) || (K == null ? void 0 : K.message) || "Error al procesar la solicitud de asistencia";
-      Te.error(qe);
+      Me.error(qe);
     }
   }, Se = (G) => {
     var ie, ne;
@@ -9263,7 +9245,7 @@ function Ql({
       "div",
       {
         ref: P,
-        style: D && j ? {
+        style: T && j ? {
           position: "fixed",
           left: `${j.x}px`,
           top: `${j.y}px`,
@@ -9273,15 +9255,15 @@ function Ql({
           touchAction: "none",
           transition: "none"
         } : void 0,
-        className: M(
+        className: D(
           "sdi-messenger-root z-50 flex pointer-events-none select-none",
-          D ? "fixed cursor-grabbing" : M("fixed duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] transition-all", de)
+          T ? "fixed cursor-grabbing" : D("fixed duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] transition-all", de)
         ),
         children: [
           V && /* @__PURE__ */ e(
             vs,
             {
-              className: M(
+              className: D(
                 "pointer-events-auto h-[590px] max-h-[calc(100vh-120px)] w-[385px] sm:w-[425px] max-w-[calc(100vw-32px)] overflow-hidden rounded-2xl border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-0 shadow-2xl transition-all duration-300 flex flex-col",
                 Z ? "mt-3.5" : "mb-3.5",
                 N
@@ -9291,7 +9273,7 @@ function Ql({
                   Il,
                   {
                     title: o,
-                    canRequestSupport: T,
+                    canRequestSupport: M,
                     canViewChatList: U,
                     supportWithBot: B,
                     isStartingBot: pe,
@@ -9305,7 +9287,7 @@ function Ql({
                   }
                 ),
                 H === "support-form" && /* @__PURE__ */ e(
-                  Ml,
+                  Tl,
                   {
                     userId: I,
                     userName: J,
@@ -9462,7 +9444,7 @@ function eo({
   return /* @__PURE__ */ i(
     "div",
     {
-      className: M(
+      className: D(
         "sdi-messenger-root flex h-full w-80 shrink-0 flex-col overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs",
         n
       ),
@@ -9499,7 +9481,7 @@ function eo({
             /* @__PURE__ */ e("h4", { className: "text-sm font-bold text-neutral-900 dark:text-neutral-100", children: d }),
             /* @__PURE__ */ e("p", { className: "text-xs font-medium text-neutral-500 dark:text-neutral-400", children: s ? `${u} participantes` : o ? "Asistente virtual inteligente" : "Conversación individual" }),
             /* @__PURE__ */ i("div", { className: "flex items-center justify-center gap-1.5 mt-2", children: [
-              /* @__PURE__ */ e(vt, { variant: o ? "default" : "secondary", className: M("text-[10px]", o && "bg-violet-600 text-white"), children: s ? "Grupo" : o ? "Asistente IA" : "Usuario" }),
+              /* @__PURE__ */ e(vt, { variant: o ? "default" : "secondary", className: D("text-[10px]", o && "bg-violet-600 text-white"), children: s ? "Grupo" : o ? "Asistente IA" : "Usuario" }),
               m ? /* @__PURE__ */ i(
                 vt,
                 {
@@ -9601,7 +9583,7 @@ const Fl = ({ conversationId: t, enabled: r = !0 } = {}) => {
     [c, o, y]
   ), $ = Y(
     (z) => {
-      l && String(z.conversation_id) !== f && Te.info("Nuevo mensaje", {
+      l && String(z.conversation_id) !== f && Me.info("Nuevo mensaje", {
         id: `conversation-message-${z.message.id}`,
         description: z.message.body || "Tienes un mensaje nuevo"
       }), String(z.conversation_id) === f && y(), d == null || d(z);
@@ -9610,14 +9592,14 @@ const Fl = ({ conversationId: t, enabled: r = !0 } = {}) => {
   );
   return re(() => {
     if (!(!p || !x))
-      return Fn(
+      return Bn(
         u.reverb,
         p,
         S
       );
   }, [u.reverb, p, S, x]), re(() => {
     if (!(!c || !x))
-      return $n(
+      return Fn(
         u.reverb,
         c,
         $
@@ -9687,10 +9669,10 @@ function ro({
         x.current = I;
         const J = window.AudioContext || window.webkitAudioContext, U = new J();
         w.current = U, U.state === "suspended" && await U.resume();
-        const T = U.createMediaStreamSource(I);
-        v.current = T;
+        const M = U.createMediaStreamSource(I);
+        v.current = M;
         const B = U.createAnalyser();
-        B.fftSize = n, B.smoothingTimeConstant = 0.65, g.current = B, T.connect(B), I.getAudioTracks().forEach((P) => {
+        B.fftSize = n, B.smoothingTimeConstant = 0.65, g.current = B, M.connect(B), I.getAudioTracks().forEach((P) => {
           P.enabled = !r;
         }), l(B), m(!0), h(!0), p(null);
         const A = new Uint8Array(B.frequencyBinCount);
@@ -9703,7 +9685,7 @@ function ro({
           let P = 0;
           for (let q = 0; q < A.length; q++)
             P += A[q];
-          const D = P / (A.length || 1), j = Math.min(1, Math.max(0, D / 128));
+          const T = P / (A.length || 1), j = Math.min(1, Math.max(0, T / 128));
           y.current = y.current * 0.7 + j * 0.3, d(Number(y.current.toFixed(3)));
         }, a);
       } catch (I) {
@@ -9752,17 +9734,17 @@ export {
   jl as ConversationsSidebarList,
   pl as EscalateSupportDialog,
   Ql as FloatingChat,
-  On as LIB_VERSION,
+  qn as LIB_VERSION,
   dr as MessageRichText,
   yl as NewConversationDialog,
-  Tl as RequestSupportForm,
+  Ml as RequestSupportForm,
   xl as ResolveSupportDialog,
   ks as VoiceAudioEngine,
   As as VoiceAudioVisualizerCard,
   Cs as VoiceCallClient,
-  Ts as VoiceCallConnecting,
+  Ms as VoiceCallConnecting,
   Is as VoiceCallControls,
-  Pn as VoiceCallDialog,
+  Dn as VoiceCallDialog,
   Fs as VoiceCallEndedSummary,
   zs as VoiceCallHeader,
   $s as VoiceMinimizedIsland,
@@ -9772,7 +9754,7 @@ export {
   ws as buildVoiceWebSocketUrl,
   Rs as chatBotQueueStatusService,
   js as chatBotQueueToTicketService,
-  Rn as closeConversationService,
+  Pn as closeConversationService,
   Ds as escalateChatSupportService,
   Ls as getAllConversationSessions,
   Ht as getConversationSessionId,
@@ -9780,10 +9762,10 @@ export {
   rl as hasMessengerPermission,
   cr as playNotificationSound,
   wt as removeConversationSessionId,
-  Ms as requestChatSupportService,
+  Ts as requestChatSupportService,
   Ps as resolveChatSupportService,
   Yr as sanitizeUrl,
-  Mt as saveConversationSessionId,
+  Tt as saveConversationSessionId,
   Ri as sendBotMessageStream,
   Pi as sendBotMessageSync,
   Ys as useActiveConversation,
